@@ -1,6 +1,5 @@
 function [root, iterations, converged] = rootBisection(f, a, b, tol, maxIter)
 % Phương pháp chia đôi tìm nghiệm trên [a, b].
-% Dựa trên mã ôn thi của trưởng nhóm; thêm giới hạn lặp và cờ hội tụ.
 if nargin < 5 || isempty(maxIter)
     maxIter = 200;
 end

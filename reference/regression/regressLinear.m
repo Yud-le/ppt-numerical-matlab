@@ -1,6 +1,5 @@
 function result = regressLinear(x, y)
 % Hồi quy tuyến tính y = a0 + a1*x.
-% Dựa trên mã ôn thi của trưởng nhóm; trả thêm R^2.
 x = double(x(:));
 y = double(y(:));
 n = numel(x);

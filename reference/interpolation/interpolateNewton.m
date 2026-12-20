@@ -1,6 +1,5 @@
 function result = interpolateNewton(x, y, xq)
 % Nội suy Newton bằng tỉ sai phân.
-% Dựa trên mã ôn thi của trưởng nhóm; trả thêm hệ số đa thức và chuỗi hiển thị.
 x = double(x(:).');
 y = double(y(:).');
 xq = double(xq);

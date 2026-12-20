@@ -1,6 +1,5 @@
 function y = integrateSimpson13(f, a, b, N)
 % Tích phân Simpson 1/3 trên [a, b] với N khoảng chia (N chẵn).
-% Dựa trên mã ôn thi của trưởng nhóm.
 if ~isnumeric(N) || ~isscalar(N) || ~isfinite(N) || N < 2 || ...
         N ~= fix(N) || mod(N, 2) ~= 0
     error('IntegrateSimpson13:InvalidN', ...

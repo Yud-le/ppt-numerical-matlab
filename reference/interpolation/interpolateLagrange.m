@@ -1,6 +1,5 @@
 function result = interpolateLagrange(x, y, xq)
 % Nội suy Lagrange.
-% Dựa trên mã ôn thi của trưởng nhóm; trả thêm hệ số đa thức và chuỗi hiển thị.
 x = double(x(:).');
 y = double(y(:).');
 xq = double(xq);

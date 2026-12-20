@@ -1,6 +1,5 @@
 function [root, iterations, converged] = rootNewton(f, x0, tol, maxIter)
 % Phương pháp Newton tiếp tuyến với đạo hàm sai phân trung tâm.
-% Dựa trên mã ôn thi của trưởng nhóm; thay Symbolic Toolbox bằng sai phân số.
 if nargin < 4 || isempty(maxIter)
     maxIter = 100;
 end

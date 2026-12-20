@@ -1,6 +1,5 @@
 function result = regressPower(x, y)
 % Hồi quy hàm mũ y = a*x^b bằng phép biến đổi log10.
-% Dựa trên mã ôn thi của trưởng nhóm; thêm R^2 và chặn dữ liệu không dương.
 if any(x(:) <= 0) || any(y(:) <= 0)
     error('RegressPower:InvalidData', ...
         'Hồi quy hàm mũ cần x > 0 và y > 0 để lấy logarit.');

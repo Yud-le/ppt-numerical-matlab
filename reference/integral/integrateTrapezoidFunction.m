@@ -1,6 +1,5 @@
 function y = integrateTrapezoidFunction(f, a, b, N)
 % Tích phân hình thang trên [a, b] với N khoảng chia.
-% Dựa trên mã ôn thi của trưởng nhóm.
 if ~isnumeric(N) || ~isscalar(N) || ~isfinite(N) || N < 1 || N ~= fix(N)
     error('IntegrateTrapezoidFunction:InvalidN', ...
         'N phải là số nguyên dương.');

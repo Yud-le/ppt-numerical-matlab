@@ -1,6 +1,5 @@
 function [root, iterations, converged] = rootFixedPoint(f, g, a, b, tol)
 % Phương pháp lặp đơn x = g(x) trên [a, b].
-% Dựa trên mã ôn thi của trưởng nhóm (không in ra màn hình, trả về cờ hội tụ).
 c = (a + b) / 2;
 if f(a) * f(b) < 0
     x0 = c;
