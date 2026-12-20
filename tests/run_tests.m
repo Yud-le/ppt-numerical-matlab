@@ -1,0 +1,238 @@
+% Kiểm thử bản tham chiếu trong reference/.
+% Chạy từ thư mục gốc của kho mã:
+%   matlab -batch "run('tests/run_tests.m')"
+% Khi nhóm đã có mã riêng trong src/, đổi addpath bên dưới sang src/.
+
+addpath(fullfile(pwd, 'reference'));
+
+tests = { ...
+    'rootBisection', @checkRootBisection; ...
+    'rootFixedPoint', @checkRootFixedPoint; ...
+    'rootNewton', @checkRootNewton; ...
+    'interpolateNewton', @checkInterpolateNewton; ...
+    'interpolateLagrange', @checkInterpolateLagrange; ...
+    'regressLinear', @checkRegressLinear; ...
+    'regressPower', @checkRegressPower; ...
+    'regressExponential', @checkRegressExponential; ...
+    'differentiateData', @checkDifferentiateData; ...
+    'differentiateFunction', @checkDifferentiateFunction; ...
+    'integrateTrapezoidData', @checkIntegrateTrapezoidData; ...
+    'integrateTrapezoidFunction', @checkIntegrateTrapezoidFunction; ...
+    'integrateSimpson13', @checkIntegrateSimpson13; ...
+    'integrateSimpson38', @checkIntegrateSimpson38; ...
+    'parseNumericVector', @checkParseNumericVector; ...
+    'parseFunctionExpression', @checkParseFunctionExpression};
+
+passed = 0;
+total = size(tests, 1);
+for k = 1:total
+    name = tests{k, 1};
+    fn = tests{k, 2};
+    try
+        fn();
+        fprintf('PASS: %s\n', name);
+        passed = passed + 1;
+    catch err
+        fprintf('FAIL: %s — %s\n', name, err.message);
+    end
+end
+fprintf('KẾT QUẢ: %d/%d ĐẠT\n', passed, total);
+if passed < total
+    error('RunTests:Failed', 'Có %d kiểm thử không đạt.', total - passed);
+end
+
+function checkRootBisection()
+f = @(x) x.^3 - x - 1;
+[root, iterations, converged] = rootBisection(f, 1, 2, 1e-8, 100);
+assertTrue(converged, 'Phải hội tụ.');
+assertClose(root, 1.324717957244746, 1e-7, 'Nghiệm chia đôi');
+assertTrue(iterations <= 50, 'Số lần lặp phải <= 50.');
+assertTrue(abs(f(root)) < 1e-6, '|f(root)| phải < 1e-6.');
+end
+
+function checkRootFixedPoint()
+g = @(x) cos(x);
+[root, iterations, converged] = rootFixedPoint(g, 0.5, 1e-10, 200);
+assertTrue(converged, 'Phải hội tụ.');
+assertClose(root, 0.7390851332151607, 1e-7, 'Nghiệm lặp đơn');
+assertTrue(iterations > 0, 'Số lần lặp phải > 0.');
+end
+
+function checkRootNewton()
+f = @(x) x.^3 - x - 1;
+[root, iterations, converged] = rootNewton(f, 1.5, 1e-10, 100);
+assertTrue(converged, 'Phải hội tụ.');
+assertClose(root, 1.324717957244746, 1e-8, 'Nghiệm Newton');
+assertTrue(iterations <= 15, 'Số lần lặp phải <= 15.');
+end
+
+function checkInterpolateNewton()
+x = [0.1 0.2 0.3 0.4];
+y = [0.09983 0.19867 0.29552 0.38942];
+xq = [0.14 0.46];
+res = interpolateNewton(x, y, xq);
+assertClose(res.value(1), sin(0.14), 1e-4, 'Giá trị nội suy Newton');
+assertClose(polyval(res.polyCoeffs, x), y, 1e-10, 'Đa thức khớp các nút');
+assertClose(polyval(res.polyCoeffs, xq), res.value, 1e-9, 'polyval khớp result.value');
+lin = interpolateNewton([0 1 2], [1 3 5], 1.5);
+assertClose(lin.value, 4, 1e-12, 'Dữ liệu tuyến tính');
+assertTrue(strcmp(lin.polyText, '2*x + 1'), 'polyText phải là 2*x + 1.');
+end
+
+function checkInterpolateLagrange()
+x = [0.1 0.2 0.3 0.4];
+y = [0.09983 0.19867 0.29552 0.38942];
+xq = [0.14 0.46];
+res = interpolateLagrange(x, y, xq);
+assertClose(res.value(1), sin(0.14), 1e-4, 'Giá trị nội suy Lagrange');
+assertClose(polyval(res.polyCoeffs, x), y, 1e-10, 'Đa thức khớp các nút');
+assertClose(polyval(res.polyCoeffs, xq), res.value, 1e-9, 'polyval khớp result.value');
+assertClose(res.value, interpolateNewton(x, y, xq).value, 1e-9, ...
+    'Lagrange khớp Newton');
+assertTrue(strcmp(res.polyText, interpolateNewton(x, y, xq).polyText), ...
+    'polyText Lagrange khớp Newton.');
+end
+
+function checkRegressLinear()
+res = regressLinear([1 2 3], [2 4 6]);
+assertClose(res.a0, 0, 1e-12, 'a0');
+assertClose(res.a1, 2, 1e-12, 'a1');
+assertClose(res.r2, 1, 1e-12, 'R^2');
+noisy = regressLinear([1 2 3 4], [2.1 3.9 6.2 7.8]);
+assertTrue(noisy.r2 > 0 && noisy.r2 <= 1, 'R^2 phải nằm trong (0, 1].');
+end
+
+function checkRegressPower()
+xp = [1 2 4 5];
+yp = 2 * xp.^3;
+res = regressPower(xp, yp);
+assertClose(res.a, 2, 1e-9, 'a');
+assertClose(res.b, 3, 1e-9, 'b');
+assertClose(res.r2, 1, 1e-9, 'R^2');
+assertClose(res.r2Transform, 1, 1e-9, 'R^2 tuyến tính hóa');
+end
+
+function checkRegressExponential()
+xe = [-1 0 1 2];
+ye = 3 * exp(0.5 * xe);
+res = regressExponential(xe, ye);
+assertClose(res.a, 3, 1e-9, 'a');
+assertClose(res.b, 0.5, 1e-9, 'b');
+assertClose(res.r2, 1, 1e-9, 'R^2');
+assertClose(res.r2Transform, 1, 1e-9, 'R^2 tuyến tính hóa');
+end
+
+function checkDifferentiateData()
+x = [0.1 0.3 0.5 0.7 0.9];
+y = [0.1002 0.3047 0.5236 0.7754 1.1198];
+resC = differentiateData(x, y, 'central', 0.5);
+assertClose(resC.derivative, (y(4) - y(2)) / 0.4, 1e-12, 'Trung tâm');
+assertClose(resC.x, 0.5, 1e-12, 'Điểm tính trung tâm');
+assertClose(resC.hLeft, 0.2, 1e-12, 'Bước trái');
+assertClose(resC.hRight, 0.2, 1e-12, 'Bước phải');
+resF = differentiateData(x, y, 'forward', 0.3);
+assertClose(resF.derivative, (y(3) - y(2)) / 0.2, 1e-12, 'Tiến');
+resB = differentiateData(x, y, 'backward', 0.3);
+assertClose(resB.derivative, (y(2) - y(1)) / 0.2, 1e-12, 'Lùi');
+end
+
+function checkDifferentiateFunction()
+f = @(x) x.^2;
+central = differentiateFunction(f, 2, 1e-4, 'central');
+forward = differentiateFunction(f, 2, 1e-4, 'forward');
+backward = differentiateFunction(f, 2, 1e-4, 'backward');
+assertClose(central.derivative, 4, 1e-7, 'Trung tâm x^2 tại x0=2');
+assertClose(forward.derivative, 4 + 1e-4, 1e-7, 'Tiến x^2 tại x0=2');
+assertClose(backward.derivative, 4 - 1e-4, 1e-7, 'Lùi x^2 tại x0=2');
+res = differentiateFunction(@(x) sin(x), 0.5, 1e-4, 'central');
+assertClose(res.derivative, cos(0.5), 1e-7, 'Trung tâm sin tại x0=0.5');
+end
+
+function checkIntegrateTrapezoidData()
+x = [0 0.25 0.5 0.75 1];
+assertClose(integrateTrapezoidData(x, x.^2), 0.34375, 1e-12, 'Lưới đều');
+xn = [0 0.1 0.5 1];
+assertClose(integrateTrapezoidData(xn, xn.^2), 0.365, 1e-12, 'Lưới không đều');
+end
+
+function checkIntegrateTrapezoidFunction()
+f = @(x) x.^2;
+assertClose(integrateTrapezoidFunction(f, 0, 1, 100), 1/3, 1e-4, 'x^2 trên [0,1]');
+assertClose(integrateTrapezoidFunction(@(x) 2 * x + 1, 0, 1, 1), 2, 1e-12, ...
+    'Hàm bậc nhất với N=1');
+end
+
+function checkIntegrateSimpson13()
+f3 = @(x) x.^3;
+assertClose(integrateSimpson13(f3, 0, 1, 2), 0.25, 1e-12, 'x^3 trên [0,1]');
+assertClose(integrateSimpson13(@(x) sin(x), 0, pi, 100), 2, 1e-7, ...
+    'sin trên [0,pi]');
+end
+
+function checkIntegrateSimpson38()
+f3 = @(x) x.^3;
+assertClose(integrateSimpson38(f3, 0, 1, 3), 0.25, 1e-12, 'x^3 trên [0,1]');
+assertClose(integrateSimpson38(@(x) sin(x), 0, pi, 99), 2, 1e-7, ...
+    'sin trên [0,pi]');
+end
+
+function checkParseNumericVector()
+assertClose(parseNumericVector('[1, 2.5 -3e-2; 4]'), [1 2.5 -0.03 4], 0, ...
+    'Vector có ngoặc');
+assertClose(parseNumericVector('.5, 5.'), [0.5 5], 0, 'Số không có phần nguyên');
+assertClose(parseNumericVector('  7  '), 7, 0, 'Một số');
+assertError(@() parseNumericVector('1+2'), 'ParseNumericVector:InvalidToken');
+assertError(@() parseNumericVector('system("calc")'), ...
+    'ParseNumericVector:InvalidToken');
+assertError(@() parseNumericVector('[1 2'), 'ParseNumericVector:UnbalancedBracket');
+end
+
+function checkParseFunctionExpression()
+f = parseFunctionExpression('x^2 + 2*x - 1');
+assertClose(f([0 1 2]), [-1 2 7], 1e-12, 'Đa thức bậc hai');
+g = parseFunctionExpression('-x^2');
+assertClose(g(2), -4, 1e-12, 'Dấu trừ đơn nhất');
+h = parseFunctionExpression('sin(pi*x) + exp(x)');
+assertClose(h([0 1]), [1 exp(1)], 1e-12, 'Hàm lượng giác và exp');
+p = parseFunctionExpression('2^3^2');
+assertClose(p(0), 512, 1e-12, 'Luỹ thừa kết hợp phải');
+assertError(@() parseFunctionExpression('system(1)'), ...
+    'ParseFunctionExpression:UnknownIdentifier');
+assertError(@() parseFunctionExpression('eval(x)'), ...
+    'ParseFunctionExpression:UnknownIdentifier');
+assertError(@() parseFunctionExpression('x; disp(1)'), ...
+    'ParseFunctionExpression:InvalidCharacter');
+end
+
+function assertClose(actual, expected, tol, label)
+if ~isnumeric(actual) || ~isequal(size(actual), size(expected))
+    error('KiemTra:SaiKichThuoc', '%s: kích thước kết quả không khớp.', label);
+end
+diff = abs(double(actual) - double(expected));
+if any(~isfinite(diff(:))) || any(diff(:) > tol)
+    error('KiemTra:SaiGiaTri', '%s: sai (lệch %.3g > %.3g).', ...
+        label, max(diff(:)), tol);
+end
+end
+
+function assertTrue(cond, msg)
+if ~islogical(cond) && ~isnumeric(cond)
+    error('KiemTra:KhongPhaiDieuKien', '%s', msg);
+end
+if ~isscalar(cond) || ~cond
+    error('KiemTra:ThatBai', '%s', msg);
+end
+end
+
+function assertError(fn, id)
+try
+    fn();
+catch err
+    if ~strcmp(err.identifier, id)
+        error('KiemTra:SaiMaLoi', 'Mong mã lỗi %s, nhận được %s: %s', ...
+            id, err.identifier, err.message);
+    end
+    return;
+end
+error('KiemTra:KhongCoLoi', 'Không báo lỗi %s như mong đợi.', id);
+end
