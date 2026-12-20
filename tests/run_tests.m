@@ -3,7 +3,7 @@
 %   matlab -batch "run('tests/run_tests.m')"
 % Khi nhóm đã có mã riêng trong src/, đổi addpath bên dưới sang src/.
 
-addpath(fullfile(pwd, 'reference'));
+addpath(fullfile(fileparts(mfilename('fullpath')), '..', 'reference'));
 
 tests = { ...
     'rootBisection', @checkRootBisection; ...
@@ -21,6 +21,7 @@ tests = { ...
     'integrateSimpson13', @checkIntegrateSimpson13; ...
     'integrateSimpson38', @checkIntegrateSimpson38; ...
     'parseNumericVector', @checkParseNumericVector; ...
+    'parseNumericScalar', @checkParseNumericScalar; ...
     'parseFunctionExpression', @checkParseFunctionExpression};
 
 passed = 0;
@@ -185,6 +186,11 @@ assertError(@() parseNumericVector('1+2'), 'ParseNumericVector:InvalidToken');
 assertError(@() parseNumericVector('system("calc")'), ...
     'ParseNumericVector:InvalidToken');
 assertError(@() parseNumericVector('[1 2'), 'ParseNumericVector:UnbalancedBracket');
+end
+
+function checkParseNumericScalar()
+assertClose(parseNumericScalar(' 2.5 '), 2.5, 1e-12, 'Một số thực');
+assertError(@() parseNumericScalar('1 2'), 'ParseNumericScalar:NotScalar');
 end
 
 function checkParseFunctionExpression()
