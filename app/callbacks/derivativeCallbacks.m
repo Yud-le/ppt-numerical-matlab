@@ -37,16 +37,30 @@ function DerBtnRunPushed(app, event)
             case 'Hàm số'
                 f = parseFunctionExpression(app.DerEditFunc.Value);
                 hstep = app.DerEditH.Value;
-                res = differentiateFunction(f, x0, hstep, method);
+                if ~isnumeric(hstep) || ~isscalar(hstep) || ~isreal(hstep) || ...
+                        ~isfinite(hstep) || ~(hstep > 0)
+                    error('UngDung:InvalidStep', 'Bước h phải là số dương hữu hạn.');
+                end
+                [df_tien, df_lui, df_trungtam] = differentiateFunction(f, x0, hstep);
+                switch method
+                    case 'forward'
+                        d = df_tien;
+                    case 'backward'
+                        d = df_lui;
+                    case 'central'
+                        d = df_trungtam;
+                    otherwise
+                        error('UngDung:InvalidMethod', 'Phương pháp không hợp lệ.');
+                end
                 lines = { ...
                     'Nguồn: Hàm số', ...
                     ['Biểu thức: ' char(app.DerEditFunc.Value)], ...
                     ['Phương pháp: ' method], ...
-                    sprintf('Điểm tính: x0 = %.10g', res.x0), ...
-                    sprintf('Bước h = %.10g', res.h), ...
-                    sprintf('Đạo hàm xấp xỉ f''(x0) = %.10g', res.derivative)};
-                plotX0 = res.x0;
-                plotSlope = res.derivative;
+                    sprintf('Điểm tính: x0 = %.10g', x0), ...
+                    sprintf('Bước h = %.10g', hstep), ...
+                    sprintf('Đạo hàm xấp xỉ f''(x0) = %.10g', d)};
+                plotX0 = x0;
+                plotSlope = d;
                 curveLabel = 'f(x)';
             otherwise
                 error('UngDung:InvalidSource', 'Nguồn dữ liệu không hợp lệ.');

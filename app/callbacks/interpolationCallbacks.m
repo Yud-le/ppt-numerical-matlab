@@ -9,6 +9,16 @@ function InterpBtnRunPushed(app, event)
         xq = parseNumericVector(app.InterpEditXq.Value);
         method = app.InterpDropMethod.Value;
 
+        if numel(x) ~= numel(y)
+            error('UngDung:SizeMismatch', 'Dữ liệu x và y phải có cùng số phần tử.');
+        end
+        if numel(x) < 2
+            error('UngDung:NotEnoughNodes', 'Cần ít nhất 2 nút nội suy.');
+        end
+        if numel(unique(x)) ~= numel(x)
+            error('UngDung:DuplicateNodes', 'Các nút x phải đôi một khác nhau.');
+        end
+
         switch method
             case 'Newton'
                 res = interpolateNewton(x, y, xq);

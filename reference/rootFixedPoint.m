@@ -1,46 +1,24 @@
-function [root, iterations, converged] = rootFixedPoint(g, x0, tol, maxIter)
-% Find a fixed point x = g(x) by iteration.
-if nargin < 4 || isempty(maxIter)
-    maxIter = 500;
+function [root, iterations, converged] = rootFixedPoint(f, g, a, b, tol)
+% Phương pháp lặp đơn x = g(x) trên [a, b].
+% Dựa trên mã ôn thi của trưởng nhóm (không in ra màn hình, trả về cờ hội tụ).
+c = (a + b) / 2;
+if f(a) * f(b) < 0
+    x0 = c;
+else
+    x0 = b;
 end
-if ~isa(g, 'function_handle')
-    error('RootFixedPoint:InvalidFunction', 'Tham so g phai la function handle.');
-end
-if ~isnumeric(x0) || ~isscalar(x0) || ~isreal(x0) || ~isfinite(x0)
-    error('RootFixedPoint:InvalidStart', 'Diem bat dau x0 phai la so thuc huu han.');
-end
-if ~isnumeric(tol) || ~isscalar(tol) || ~isreal(tol) || ~isfinite(tol) || ~(tol > 0)
-    error('RootFixedPoint:InvalidTolerance', 'Sai so tol phai la so duong huu han.');
-end
-if ~isnumeric(maxIter) || ~isscalar(maxIter) || ~isreal(maxIter)
-    error('RootFixedPoint:InvalidMaxIter', 'maxIter phai la so nguyen duong.');
-end
-maxIter = double(maxIter);
-if ~isfinite(maxIter) || maxIter < 1 || maxIter ~= fix(maxIter)
-    error('RootFixedPoint:InvalidMaxIter', 'maxIter phai la so nguyen duong.');
-end
-x0 = double(x0);
-tol = double(tol);
-maxIter = double(maxIter);
-
-x = x0;
-root = x;
+maxIter = 1000;
 iterations = 0;
 converged = false;
-
-for k = 1:maxIter
-    x1 = g(x);
-    if ~isnumeric(x1) || ~isscalar(x1) || ~isreal(x1) || ~isfinite(x1)
-        error('RootFixedPoint:InvalidFunctionValue', ...
-            'Ham lap g(x) phai cho gia tri thuc huu han.');
-    end
-    x1 = double(x1);
-    iterations = k;
+root = x0;
+while iterations < maxIter
+    x1 = g(x0);
+    iterations = iterations + 1;
     root = x1;
-    if abs(x1 - x) <= tol
+    if abs(x1 - x0) < tol
         converged = true;
-        return;
+        break;
     end
-    x = x1;
+    x0 = x1;
 end
 end

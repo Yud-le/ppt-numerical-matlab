@@ -21,6 +21,11 @@ function IntBtnRunPushed(app, event)
                 a = app.IntEditA.Value;
                 b = app.IntEditB.Value;
                 N = app.IntEditN.Value;
+                if ~isnumeric(a) || ~isnumeric(b) || ~isscalar(a) || ~isscalar(b) || ...
+                        ~isreal(a) || ~isreal(b) || ~isfinite(a) || ~isfinite(b) || ~(a < b)
+                    error('UngDung:InvalidInterval', ...
+                        'Khoảng [a, b] không hợp lệ: cần a < b và các số hữu hạn.');
+                end
                 switch method
                     case 'Hình thang (hàm số)'
                         I = integrateTrapezoidFunction(f, a, b, N);

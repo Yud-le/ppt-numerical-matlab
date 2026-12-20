@@ -20,14 +20,9 @@ function RootBtnRunPushed(app, event)
                 fun = f;
                 curveLabel = 'f(x)';
             case 'Lặp'
+                f = parseFunctionExpression(app.RootEditFunc.Value);
                 g = parseFunctionExpression(app.RootEditG.Value);
-                x0Text = strtrim(char(app.RootEditX0.Value));
-                if isempty(x0Text)
-                    x0 = a + (b - a) / 2;
-                else
-                    x0 = parseNumericScalar(x0Text, 'x0');
-                end
-                [root, iterations, converged] = rootFixedPoint(g, x0, tol, 500);
+                [root, iterations, converged] = rootFixedPoint(f, g, a, b, tol);
                 fun = @(x) g(x) - x;
                 curveLabel = 'g(x) - x';
             case 'Newton tiếp tuyến'

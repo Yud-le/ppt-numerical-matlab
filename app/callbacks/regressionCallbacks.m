@@ -9,6 +9,16 @@ function RegBtnRunPushed(app, event)
         xq = parseNumericVector(app.RegEditXq.Value);
         method = app.RegDropMethod.Value;
 
+        if numel(x) ~= numel(y)
+            error('UngDung:SizeMismatch', 'Dữ liệu x và y phải có cùng số phần tử.');
+        end
+        if numel(x) < 2
+            error('UngDung:NotEnoughPoints', 'Cần ít nhất 2 điểm dữ liệu.');
+        end
+        if numel(unique(x)) < 2
+            error('UngDung:ConstantX', 'Dữ liệu x phải có ít nhất hai giá trị khác nhau.');
+        end
+
         switch method
             case 'Tuyến tính'
                 model = regressLinear(x, y);

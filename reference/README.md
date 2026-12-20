@@ -1,34 +1,38 @@
 # Bản tham chiếu (`reference/`)
 
-Đây là **bản tham chiếu** gồm 18 tệp `.m` của nhóm: 14 hàm phương pháp, 1 hàm định dạng và 3 bộ phân tích đầu vào. Các hàm chỉ dùng MATLAB cơ bản (R2021a trở lên), không cần toolbox, không dùng `eval` hay `str2num` trên dữ liệu người dùng nhập.
+Đây là bộ mã tham chiếu gồm 18 tệp `.m`: 14 hàm phương pháp, 1 hàm định dạng và 3 bộ phân tích đầu vào. Các hàm chỉ dùng MATLAB cơ bản (R2021a trở lên), không cần toolbox, không dùng `eval` hay `str2num` trên dữ liệu người dùng nhập.
 
-**Quy tắc:** mỗi thành viên tự viết lại các hàm phương pháp của tab mình vào `src/`, rồi so kết quả (và kết quả `tests/run_tests.m`) với bản tham chiếu này. Không nộp bản tham chiếu thay cho mã của mình.
+**Nguồn gốc:** 10 hàm dựa trên mã ôn thi của trưởng nhóm (Duy), hiệu chỉnh để chạy trong app (bỏ Symbolic Toolbox, thêm đầu ra hiển thị, chặn lỗi tiếng Việt); 4 hàm còn lại (mũ e, đạo hàm từ dữ liệu, hình thang từ dữ liệu, Simpson 3/8) và các hàm parse giữ từ bản trước.
+
+**Quy trình làm việc:** mỗi thành viên dùng và hiệu chỉnh các hàm trong `reference/` cho tab của mình: tích hợp vào `.mlapp`, sửa lỗi khi kiểm thử, viết báo cáo.
 
 ## Danh sách tệp
 
-| Tệp | Phương pháp / chức năng | Tab | Thành viên phụ trách |
-| --- | --- | --- | --- |
-| `rootBisection.m` | Tìm nghiệm bằng phương pháp chia đôi | Tìm nghiệm | Duy |
-| `rootFixedPoint.m` | Tìm nghiệm bằng phương pháp lặp đơn `x = g(x)` | Tìm nghiệm | Duy |
-| `rootNewton.m` | Tìm nghiệm bằng phương pháp Newton (đạo hàm sai phân trung tâm) | Tìm nghiệm | Duy |
-| `interpolateNewton.m` | Nội suy Newton (tỉ sai phân, đa thức dạng khai triển) | Nội suy | Nguyên |
-| `interpolateLagrange.m` | Nội suy Lagrange (đa thức dạng khai triển) | Nội suy | Nguyên |
-| `formatPolynomial.m` | Định dạng đa thức thành chuỗi (không cần Symbolic Math Toolbox) — **dùng chung** | Nội suy | Nguyên |
-| `differentiateData.m` | Đạo hàm từ dữ liệu `x,y` (tiến, lùi, trung tâm) | Đạo hàm | Nguyên |
-| `differentiateFunction.m` | Đạo hàm từ hàm số `f(x)` với bước `h` (tiến, lùi, trung tâm) | Đạo hàm | Nguyên |
-| `regressLinear.m` | Hồi quy tuyến tính `y = a0 + a1*x` | Hồi quy | Thanh |
-| `regressPower.m` | Hồi quy hàm mũ `y = a*x^b` (log-log) | Hồi quy | Thanh |
-| `regressExponential.m` | Hồi quy mũ e `y = a*e^(bx)` (log một phía) | Hồi quy | Thanh |
-| `integrateTrapezoidData.m` | Tích phân hình thang từ dữ liệu `x,y` | Tích phân | Kiên |
-| `integrateTrapezoidFunction.m` | Tích phân hình thang từ hàm số (N khoảng chia) | Tích phân | Kiên |
-| `integrateSimpson13.m` | Simpson 1/3 (N chẵn) | Tích phân | Kiên |
-| `integrateSimpson38.m` | Simpson 3/8 (N chia hết cho 3) | Tích phân | Kiên |
-| `parseNumericVector.m` | Phân tích vector số từ chuỗi — **dùng chung** | Tất cả tab | Dùng chung |
-| `parseNumericScalar.m` | Phân tích đúng một số hữu hạn từ chuỗi — **dùng chung** | Tất cả tab | Dùng chung |
-| `parseFunctionExpression.m` | Phân tích biểu thức `f(x)` theo danh sách hàm cho phép — **dùng chung** | Tìm nghiệm, Đạo hàm, Tích phân | Dùng chung |
+| Tệp | Phương pháp / chức năng | Tab | Thành viên phụ trách | Nguồn |
+| --- | --- | --- | --- | --- |
+| `rootBisection.m` | Tìm nghiệm bằng phương pháp chia đôi (chấp nhận nghiệm đúng tại đầu mút) | Tìm nghiệm | Duy | Mã ôn thi của Duy (hiệu chỉnh) |
+| `rootFixedPoint.m` | Lặp đơn `x = g(x)` trên `[a, b]`, chọn `x0` theo dấu `f(a)·f(b)` | Tìm nghiệm | Duy | Mã ôn thi của Duy (hiệu chỉnh) |
+| `rootNewton.m` | Newton tiếp tuyến với đạo hàm sai phân trung tâm | Tìm nghiệm | Duy | Mã ôn thi của Duy (hiệu chỉnh: bỏ `syms`) |
+| `interpolateNewton.m` | Nội suy Newton (tỉ sai phân), trả giá trị, hệ số đa thức, chuỗi hiển thị | Nội suy | Nguyên | Mã ôn thi của Duy (hiệu chỉnh) |
+| `interpolateLagrange.m` | Nội suy Lagrange, trả giá trị, hệ số đa thức, chuỗi hiển thị | Nội suy | Nguyên | Mã ôn thi của Duy (hiệu chỉnh) |
+| `formatPolynomial.m` | Định dạng đa thức thành chuỗi — **dùng chung** | Nội suy | Nguyên | Giữ từ bản trước |
+| `differentiateData.m` | Đạo hàm từ dữ liệu `x,y` (tiến, lùi, trung tâm) | Đạo hàm | Nguyên | Giữ từ bản trước |
+| `differentiateFunction.m` | Đạo hàm hàm số `f(x)` tại `x`, trả về xấp xỉ tiến, lùi, trung tâm | Đạo hàm | Nguyên | Mã ôn thi của Duy (hiệu chỉnh) |
+| `regressLinear.m` | Hồi quy tuyến tính `y = a0 + a1*x`, trả thêm `R^2` | Hồi quy | Thanh | Mã ôn thi của Duy (hiệu chỉnh) |
+| `regressPower.m` | Hồi quy hàm mũ `y = a*x^b` (log10), trả thêm `R^2`; báo lỗi khi `x <= 0` hoặc `y <= 0` | Hồi quy | Thanh | Mã ôn thi của Duy (hiệu chỉnh) |
+| `regressExponential.m` | Hồi quy mũ e `y = a*e^(bx)` (log một phía) | Hồi quy | Thanh | Giữ từ bản trước |
+| `integrateTrapezoidData.m` | Tích phân hình thang từ dữ liệu `x,y` | Tích phân | Kiên | Giữ từ bản trước |
+| `integrateTrapezoidFunction.m` | Tích phân hình thang từ hàm số (`N` khoảng chia) | Tích phân | Kiên | Mã ôn thi của Duy (hiệu chỉnh) |
+| `integrateSimpson13.m` | Simpson 1/3 (`N` chẵn) | Tích phân | Kiên | Mã ôn thi của Duy (hiệu chỉnh) |
+| `integrateSimpson38.m` | Simpson 3/8 (`N` chia hết cho 3) | Tích phân | Kiên | Giữ từ bản trước |
+| `parseNumericVector.m` | Phân tích vector số từ chuỗi — **dùng chung** | Tất cả tab | Dùng chung | Giữ từ bản trước |
+| `parseNumericScalar.m` | Phân tích đúng một số hữu hạn từ chuỗi — **dùng chung** | Tất cả tab | Dùng chung | Giữ từ bản trước |
+| `parseFunctionExpression.m` | Phân tích biểu thức `f(x)` theo danh sách hàm cho phép — **dùng chung** | Tìm nghiệm, Đạo hàm, Tích phân | Dùng chung | Giữ từ bản trước |
 
 ## Ghi chú
 
+- 10 hàm dựa trên mã ôn thi của trưởng nhóm: `rootBisection`, `rootFixedPoint`, `rootNewton`, `interpolateNewton`, `interpolateLagrange`, `regressLinear`, `regressPower`, `differentiateFunction`, `integrateTrapezoidFunction`, `integrateSimpson13`.
 - `parseNumericVector.m`, `parseNumericScalar.m`, `parseFunctionExpression.m` và `formatPolynomial.m` là mã dùng chung. Các hàm phương pháp gọi đến chúng, nên khi chép vào thư mục làm việc phải chép đủ cả nhóm này.
-- `interpolateNewton.m` và `interpolateLagrange.m` gọi `formatPolynomial.m`.
+- `interpolateNewton.m` và `interpolateLagrange.m` trả về struct gồm `value`, `polyCoeffs`, `polyText` (dùng `formatPolynomial`); `regressLinear.m` và `regressPower.m` trả về struct có `r2`.
+- `differentiateFunction(f, x, h)` trả về ba giá trị `[df_tien, df_lui, df_trungtam]`; `rootFixedPoint(f, g, a, b, tol)` trả về `[root, iterations, converged]`.
 - Các hàm phương pháp báo lỗi bằng `error(mã_lỗi, thông_điệp)`; giao diện bắt lỗi bằng `try/catch` và hiển thị `err.message`.
