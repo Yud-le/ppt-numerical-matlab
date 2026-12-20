@@ -18,24 +18,28 @@ Script chạy một assert cho mỗi phương pháp.
 
 ## Bố cục kho mã
 
-| Đường dẫn | Nội dung |
-| --- | --- |
-| `src/` | Một hàm MATLAB cho mỗi phương pháp, được nhóm theo tab. |
-| `app/` | Hướng dẫn bố trí tab, mã callback và tệp `.mlapp`. |
-| `tests/` | `run_tests.m`, với một assert cho mỗi phương pháp. |
-| `report/` | Bản nháp Word cho báo cáo. |
-| `docs/` | Đề bài dạng PDF. |
+
+| Đường dẫn      | Nội dung                                                                        |
+| -------------- | ------------------------------------------------------------------------------- |
+| `src/`         | Một hàm MATLAB cho mỗi phương pháp, được nhóm theo tab.                         |
+| `app/`         | Hướng dẫn bố trí tab, mã callback và tệp `.mlapp`.                              |
+| `tests/`       | `run_tests.m`, với một assert cho mỗi phương pháp.                              |
+| `report/`      | Bản nháp Word cho báo cáo.                                                      |
+| `docs/`        | Đề bài dạng PDF.                                                                |
 | `TEAM-PLAN.md` | Phân công công việc, các mốc, quy trình làm việc với Git và quy trình kiểm thử. |
+
 
 ## Nhóm
 
-| Thành viên | Các tab được phụ trách | Nội dung báo cáo |
-| --- | --- | --- |
-| Thành viên A (điều phối viên) | Tìm nghiệm, Giới thiệu nhóm | Bìa, giới thiệu đề tài, danh sách thành viên; thuật toán và kết quả cho tab Tìm nghiệm; sử dụng GitHub; phụ trách đánh giá nhóm |
-| Thành viên B | Nội suy, Đạo hàm | Thuật toán và kết quả cho cả hai tab |
-| Thành viên C | Hồi quy | Thuật toán và kết quả; hạn chế và đề xuất khắc phục |
-| Thành viên D | Tích phân | Thuật toán và kết quả cho tab |
 
-Tất cả thành viên viết phần mô tả cách sử dụng ứng dụng cho các tab của mình. Thay tên thật của các thành viên vào trước khi nộp.
+| Thành viên                | Các tab được phụ trách      | Nội dung báo cáo                                                                                                                |
+| ------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Lê Phúc Duy (Trưởng nhóm) | Tìm nghiệm, Giới thiệu nhóm | Bìa, giới thiệu đề tài, danh sách thành viên; thuật toán và kết quả cho tab Tìm nghiệm; sử dụng GitHub; phụ trách đánh giá nhóm |
+| Đoàn Xuân Nguyên          | Nội suy, Đạo hàm            | Thuật toán và kết quả cho cả hai tab                                                                                            |
+| Nguyễn Nhật Thanh         | Hồi quy                     | Thuật toán và kết quả; hạn chế và đề xuất khắc phục                                                                             |
+| Đặng Hữu Trung Kiên       | Tích phân                   | Thuật toán và kết quả cho tab                                                                                                   |
+
+
+Tất cả thành viên viết phần mô tả cách sử dụng ứng dụng cho các tab của mình. 
 
 Xem [TEAM-PLAN.md](TEAM-PLAN.md) để biết đầy đủ phân công công việc, các mốc, quy trình làm việc với Git và quy trình kiểm thử.
