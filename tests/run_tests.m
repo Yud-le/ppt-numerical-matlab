@@ -3,7 +3,7 @@
 %   matlab -batch "run('tests/run_tests.m')"
 % Khi nhóm đã có mã riêng trong src/, đổi addpath bên dưới sang src/.
 
-addpath(fullfile(fileparts(mfilename('fullpath')), '..', 'reference'));
+addpath(genpath(fullfile(fileparts(mfilename('fullpath')), '..', 'reference')));
 
 tests = { ...
     'rootBisection', @checkRootBisection; ...

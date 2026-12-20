@@ -8,7 +8,7 @@ function startupFcn(app)
     folders = {fullfile(appDir, '..', 'reference'), fullfile(appDir, '..', 'src')};
     for k = 1:numel(folders)
         if isfolder(folders{k})
-            addpath(folders{k});
+            addpath(genpath(folders{k}));
         end
     end
 

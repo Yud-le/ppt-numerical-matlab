@@ -72,7 +72,7 @@ Chạy lệnh này từ thư mục gốc của kho mã trong một terminal có 
 matlab -batch "run('tests/run_tests.m')"
 ```
 
-Script thêm các thư mục `src/` vào đường dẫn MATLAB. Mỗi assert tương ứng với một phương pháp.
+Script thêm thư mục `reference/` vào đường dẫn MATLAB (đổi sang `src/` khi nhóm đã có mã riêng). Mỗi assert tương ứng với một phương pháp.
 
 - Nếu tất cả assert đạt, dán kết quả lệnh vào phần mô tả PR.
 - Nếu một assert không đạt, sửa phương pháp trên cùng branch. Chạy lại lệnh và dán kết quả mới.
@@ -84,6 +84,14 @@ Script thêm các thư mục `src/` vào đường dẫn MATLAB. Mỗi assert t�
 ```text
 ppt-numerical-matlab/
 ├── reference/            # bản tham chiếu dựa trên mã ôn thi của trưởng nhóm; thành viên dùng và hiệu chỉnh cho tab của mình
+│   ├── rootFinding/      # chia đôi, lặp đơn, Newton
+│   ├── interpolation/    # nội suy Newton, Lagrange và formatPolynomial
+│   ├── regression/       # hồi quy tuyến tính, hàm mũ, mũ e
+│   ├── derivative/       # đạo hàm từ dữ liệu và từ hàm số
+│   ├── integral/         # hình thang (dữ liệu, hàm số), Simpson 1/3 và 3/8
+│   ├── parseNumericVector.m
+│   ├── parseNumericScalar.m
+│   └── parseFunctionExpression.m
 ├── src/
 │   ├── rootFinding/      # phương pháp chia đôi, phương pháp lặp đơn, phương pháp Newton
 │   ├── interpolation/    # đa thức nội suy Newton và Lagrange

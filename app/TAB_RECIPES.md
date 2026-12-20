@@ -34,7 +34,7 @@ Tài liệu này mô tả cách dựng ứng dụng `.mlapp` gồm 6 tab, tên t
 
 Callback gọi các hàm trong `reference/` (`rootBisection`, `parseFunctionExpression`, ...). Có hai cách:
 
-- **Khuyến nghị:** dán `startupFcn` trong `app/callbacks/introCallbacks.m` vào callback `StartupFcn` của app. Hàm này tự thêm `../reference` và `../src` (nếu tồn tại) vào đường dẫn MATLAB, tính từ thư mục chứa tệp `.mlapp`. Khi nhóm chuyển sang dùng mã riêng trong `src/` (M2/M3), không cần sửa callback.
+- **Khuyến nghị:** dán `startupFcn` trong `app/callbacks/introCallbacks.m` vào callback `StartupFcn` của app. Hàm này tự thêm `../reference` và `../src` (nếu tồn tại) cùng các thư mục con vào đường dẫn MATLAB bằng `genpath`, tính từ thư mục chứa tệp `.mlapp`. Khi nhóm chuyển sang dùng mã riêng trong `src/` (M2/M3), không cần sửa callback.
 - **Thay thế:** chép các tệp `.m` cần dùng vào thư mục `app/` hoặc thêm chúng làm hàm của app trong App Designer.
 
 Lưu ý: các tệp trong `app/callbacks/` là tệp văn bản để sao chép, **không chạy trực tiếp** và không đặt chúng trong đường dẫn MATLAB.
@@ -56,7 +56,7 @@ Callback: `app/callbacks/rootFindingCallbacks.m` (`RootBtnRunPushed`, `RootBtnPl
 | Panel | `RootPanelInput` | `[10 10 355 545]` | Title: `Nhập liệu`, FontSize 12 | Khung nhập liệu bên trái |
 | Panel | `RootPanelPlot` | `[375 10 495 545]` | Title: `Đồ thị hàm số`, FontSize 12 | Khung đồ thị bên phải |
 | Label | `RootLabelFunc` | `[15 510 325 20]` | Text: `Phương trình f(x) = 0:`, FontWeight bold | Nhãn ô nhập f(x) |
-| EditField (text) | `RootEditFunc` | `[15 482 325 28]` | Value: `x^3 - x - 1`, FontName Consolas | Biểu thức f(x) (Chia đôi, Newton) |
+| EditField (text) | `RootEditFunc` | `[15 482 325 28]` | Value: `x^3 - x - 1`, FontName Consolas | Biểu thức f(x) — dùng cho cả Chia đôi, Newton và Lặp |
 | Label | `RootLabelG` | `[15 450 325 20]` | Text: `Hàm lặp g(x) (cho phương pháp Lặp):`, FontWeight bold | Nhãn ô nhập g(x) |
 | EditField (text) | `RootEditG` | `[15 422 325 28]` | Value: `(x + 1)^(1/3)`, FontName Consolas | Hàm lặp g(x) cho phương pháp Lặp |
 | Label | `RootLabelA` | `[15 390 90 20]` | Text: `Cận dưới a:` | Nhãn cận dưới |
