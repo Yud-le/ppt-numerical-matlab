@@ -1,41 +1,41 @@
-# Numerical Methods MATLAB App
+# Ứng dụng MATLAB Phương pháp số
 
-MATLAB App Designer application for the Numerical Methods course project. The app has six tabs: Root Finding, Interpolation, Regression, Derivative, Integral, and Group Introduction.
+Ứng dụng MATLAB App Designer cho đồ án môn Phương pháp số. Ứng dụng có sáu tab: Tìm nghiệm, Nội suy, Hồi quy, Đạo hàm, Tích phân và tab Giới thiệu nhóm.
 
-## Open the app
+## Mở ứng dụng
 
-Open the `.mlapp` file in `app/` in MATLAB R2021a or later. Press Run.
+Mở tệp `.mlapp` trong `app/` bằng MATLAB R2021a hoặc phiên bản mới hơn. Nhấn Run.
 
-## Run the tests
+## Chạy kiểm thử
 
-Run this command in a terminal at the repository root:
+Chạy lệnh này trong terminal tại thư mục gốc của kho mã:
 
 ```bash
 matlab -batch "run('tests/run_tests.m')"
 ```
 
-The script runs one assert per method.
+Script chạy một assert cho mỗi phương pháp.
 
-## Repository layout
+## Bố cục kho mã
 
-| Path | Contents |
+| Đường dẫn | Nội dung |
 | --- | --- |
-| `src/` | One MATLAB function per method, grouped by tab. |
-| `app/` | Tab layout recipes, callback code, and the `.mlapp` file. |
-| `tests/` | `run_tests.m`, with one assert per method. |
-| `report/` | Word drafts for the report. |
-| `docs/` | Assignment PDF. |
-| `TEAM-PLAN.md` | Work split, milestones, Git workflow, and test protocol. |
+| `src/` | Một hàm MATLAB cho mỗi phương pháp, được nhóm theo tab. |
+| `app/` | Hướng dẫn bố trí tab, mã callback và tệp `.mlapp`. |
+| `tests/` | `run_tests.m`, với một assert cho mỗi phương pháp. |
+| `report/` | Bản nháp Word cho báo cáo. |
+| `docs/` | Đề bài dạng PDF. |
+| `TEAM-PLAN.md` | Phân công công việc, các mốc, quy trình làm việc với Git và quy trình kiểm thử. |
 
-## Team
+## Nhóm
 
-| Member | Owned tabs | Report focus |
+| Thành viên | Các tab được phụ trách | Nội dung báo cáo |
 | --- | --- | --- |
-| Member A (coordinator) | Root Finding, Group Introduction | Cover, topic introduction, member list; Root Finding algorithms and results; GitHub usage; group evaluation lead |
-| Member B | Interpolation, Derivative | Algorithms and results for both tabs |
-| Member C | Regression | Algorithms and results; limitations and proposed fixes |
-| Member D | Integral | Algorithms and results for the tab |
+| Thành viên A (điều phối viên) | Tìm nghiệm, Giới thiệu nhóm | Bìa, giới thiệu đề tài, danh sách thành viên; thuật toán và kết quả cho tab Tìm nghiệm; sử dụng GitHub; phụ trách đánh giá nhóm |
+| Thành viên B | Nội suy, Đạo hàm | Thuật toán và kết quả cho cả hai tab |
+| Thành viên C | Hồi quy | Thuật toán và kết quả; hạn chế và đề xuất khắc phục |
+| Thành viên D | Tích phân | Thuật toán và kết quả cho tab |
 
-All members write the app usage description for their own tabs. Replace the placeholder member names before submission.
+Tất cả thành viên viết phần mô tả cách sử dụng ứng dụng cho các tab của mình. Thay tên thật của các thành viên vào trước khi nộp.
 
-See [TEAM-PLAN.md](TEAM-PLAN.md) for the full work split, milestones, Git workflow, and test protocol.
+Xem [TEAM-PLAN.md](TEAM-PLAN.md) để biết đầy đủ phân công công việc, các mốc, quy trình làm việc với Git và quy trình kiểm thử.
