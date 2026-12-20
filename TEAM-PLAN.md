@@ -29,7 +29,7 @@ Dự án này xây dựng một ứng dụng MATLAB App Designer cho các phươ
 
 ## Phân công công việc
 
-Tất cả thành viên viết phần thuật toán và kết quả cho các phương pháp của mình. Tất cả thành viên cũng viết phần mô tả cách sử dụng ứng dụng cho các tab của mình. Duy có 3 phương pháp, Nguyên có 5, Thanh có 3 và Kiên có 4. Duy đảm nhận điều phối, phần bìa, mục sử dụng GitHub và phụ trách đánh giá nhóm. Khối lượng công việc xấp xỉ bằng nhau. Mỗi thành viên tự viết các hàm MATLAB cho các phương pháp của tab mình trong branch riêng; trưởng nhóm cung cấp bản tham chiếu (mã mẫu và kiểm thử) trong thư mục `reference/` để đối chiếu. 
+Tất cả thành viên viết phần thuật toán và kết quả cho các phương pháp của mình. Tất cả thành viên cũng viết phần mô tả cách sử dụng ứng dụng cho các tab của mình. Duy có 3 phương pháp, Nguyên có 5, Thanh có 3 và Kiên có 4. Duy đảm nhận điều phối, phần bìa, mục sử dụng GitHub và phụ trách đánh giá nhóm. Khối lượng công việc xấp xỉ bằng nhau. Mỗi thành viên dùng và hiệu chỉnh các hàm trong `reference/` cho tab của mình: tích hợp vào `.mlapp`, sửa lỗi khi kiểm thử, viết báo cáo. Trưởng nhóm cung cấp bộ mã tham chiếu (dựa trên mã ôn thi của mình). 
 
 
 | Thành viên                | Các tab và phần việc ứng dụng được phụ trách                                                                                                                                                   | Các phần báo cáo                                                                                                                                                                                  | Điều phối và công việc khác                                                                  |
@@ -48,7 +48,7 @@ Không đặt mốc thời gian. Các mốc được thực hiện theo thứ t�
 | Mốc                                                                 | Phụ trách                                          | Hoàn thành khi                                                                                                                                                                                                                                                          |
 | ------------------------------------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | M1: Mã nguồn trung tâm và hướng dẫn bố trí tab sẵn sàng             | Trưởng nhóm tích hợp. Tất cả thành viên đóng góp.  | Thư mục `reference/` có bản tham chiếu: một hàm cho mỗi phương pháp. `app/callbacks/` có mã callback cho tất cả các tab. `app/TAB_RECIPES.md` cung cấp bố cục, tên thành phần, kiểu và vị trí cho từng tab. `tests/run_tests.m` có một assert cho mỗi phương pháp và tất cả kiểm thử đạt trên `main`. |
-| M2: Mỗi thành viên dựng các tab được phụ trách và vượt qua kiểm thử | Tất cả thành viên                                  | Mỗi thành viên tự viết các hàm phương pháp của tab mình, so kết quả với bản tham chiếu trong `reference/`, rồi dựng tab trong `.mlapp` theo bố cục trong hướng dẫn và các callback đã dán. Thành viên kiểm thử tab trong App Designer, chạy `tests/run_tests.m` và dán kết quả vào pull request của tab. Điều phối viên merge từng pull request của tab.       |
+| M2: Mỗi thành viên dựng các tab được phụ trách và vượt qua kiểm thử | Tất cả thành viên                                  | Mỗi thành viên dùng các hàm trong `reference/` cho tab của mình, hiệu chỉnh khi cần, rồi dựng tab trong `.mlapp` theo bố cục trong hướng dẫn và các callback đã dán. Thành viên kiểm thử tab trong App Designer, chạy `tests/run_tests.m` và dán kết quả vào pull request của tab. Điều phối viên merge từng pull request của tab.       |
 | M3: `.mlapp` tích hợp                                               | Trưởng nhóm                                        | Cả sáu tab nằm trong một tệp `app/*.mlapp` duy nhất trên `main`. `tests/run_tests.m` đạt. Kiểm thử thủ công mọi tab đều hoạt động.                                                                                                                                      |
 | M4: Các phần báo cáo được merge                                     | Tất cả thành viên viết. Trưởng nhóm merge.         | Bản nháp báo cáo có bìa, giới thiệu đề tài, danh sách thành viên, các phần thuật toán và kết quả, cách sử dụng ứng dụng, hạn chế và sử dụng GitHub. Các thành viên xác nhận phần của mình.                                                                              |
 | M5: Hoàn tất đánh giá nhóm                                          | Trưởng nhóm phụ trách. Tất cả thành viên xác nhận. | Phần đánh giá liệt kê phân công nhiệm vụ, công việc của từng thành viên, điểm tự đánh giá của cả 4 thành viên và phần tự đánh giá nhóm với tổng các thành viên là 100%. Tất cả thành viên đồng ý với các mức điểm. Trưởng nhóm thêm phần này vào báo cáo.              |
@@ -72,7 +72,7 @@ Chạy lệnh này từ thư mục gốc của kho mã trong một terminal có 
 matlab -batch "run('tests/run_tests.m')"
 ```
 
-Script thêm các thư mục `src/` vào đường dẫn MATLAB. Mỗi assert tương ứng với một phương pháp.
+Script thêm thư mục `reference/` vào đường dẫn MATLAB (đổi sang `src/` khi nhóm đã có mã riêng). Mỗi assert tương ứng với một phương pháp.
 
 - Nếu tất cả assert đạt, dán kết quả lệnh vào phần mô tả PR.
 - Nếu một assert không đạt, sửa phương pháp trên cùng branch. Chạy lại lệnh và dán kết quả mới.
@@ -83,7 +83,15 @@ Script thêm các thư mục `src/` vào đường dẫn MATLAB. Mỗi assert t�
 
 ```text
 ppt-numerical-matlab/
-├── reference/            # bản tham chiếu: mã mẫu cho mỗi phương pháp, để thành viên đối chiếu
+├── reference/            # bản tham chiếu dựa trên mã ôn thi của trưởng nhóm; thành viên dùng và hiệu chỉnh cho tab của mình
+│   ├── rootFinding/      # chia đôi, lặp đơn, Newton
+│   ├── interpolation/    # nội suy Newton, Lagrange và formatPolynomial
+│   ├── regression/       # hồi quy tuyến tính, hàm mũ, mũ e
+│   ├── derivative/       # đạo hàm từ dữ liệu và từ hàm số
+│   ├── integral/         # hình thang (dữ liệu, hàm số), Simpson 1/3 và 3/8
+│   ├── parseNumericVector.m
+│   ├── parseNumericScalar.m
+│   └── parseFunctionExpression.m
 ├── src/
 │   ├── rootFinding/      # phương pháp chia đôi, phương pháp lặp đơn, phương pháp Newton
 │   ├── interpolation/    # đa thức nội suy Newton và Lagrange
