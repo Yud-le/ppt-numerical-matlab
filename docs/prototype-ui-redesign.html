@@ -1,0 +1,548 @@
+<!-- Prototype UI (throwaway): bố cục giao diện kiểu B (Recipe hiện tại, đã chỉnh theo góp ý) cho app MATLAB 6 tab. -->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype UI - Ứng dụng Phương pháp tính</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #14171c;
+    color: #e6e9ef;
+    min-height: 100vh;
+    padding: 22px 16px 28px;
+  }
+  .page { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .outside { width: 900px; max-width: 100%; display: flex; flex-direction: column; gap: 6px; }
+  .badge {
+    align-self: flex-start;
+    background: #f59e0b; color: #1f1300;
+    font-weight: 700; font-size: 12px; letter-spacing: .04em;
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .note { margin: 0; font-size: 12px; line-height: 1.45; color: #aab3c2; }
+
+  .window {
+    width: 900px; max-width: 100%; height: 600px;
+    background: #fff; border-radius: 10px; overflow: hidden;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .45);
+    border: 1px solid #2c333d;
+    display: flex; flex-direction: column;
+  }
+  .titlebar {
+    flex: 0 0 30px; height: 30px;
+    background: #262b33; color: #f1f3f6;
+    font-size: 12.5px; display: flex; align-items: center; padding: 0 12px;
+  }
+  .tabstrip {
+    flex: 0 0 32px; height: 32px;
+    display: flex; align-items: flex-end; gap: 2px;
+    padding: 4px 8px 0;
+    background: #cfd4dc; border-bottom: 1px solid #a9b0bb;
+  }
+  .tab-btn {
+    appearance: none; border: 1px solid #a9b0bb; border-bottom: none;
+    background: #b9c0cb; color: #2f3742;
+    font: 600 12.5px "Segoe UI", Arial, sans-serif;
+    padding: 5px 14px; border-radius: 6px 6px 0 0;
+    cursor: pointer; height: 28px; white-space: nowrap;
+  }
+  .tab-btn:hover { background: #c6ccd5; }
+  .tab-btn.active { background: #fff; color: #111; border-color: #8d96a3; position: relative; top: 1px; height: 29px; }
+  .tabbody { flex: 1 1 auto; min-height: 0; overflow: auto; background: #f0f0f0; color: #111; }
+
+  .chart-wrap { flex: 1 1 auto; min-height: 0; display: flex; }
+  .chart-wrap svg { width: 100%; height: 100%; display: block; }
+
+  /* ---------- Giao diện B: Recipe hiện tại (đã chỉnh theo góp ý) ---------- */
+  .vb-wrap { display: flex; gap: 8px; height: 100%; padding: 8px; background: #f0f0f0; }
+  .b-panel {
+    border: 1px solid #b3b3b3; border-radius: 2px;
+    padding: 6px 10px 10px; background: #f0f0f0; min-width: 0;
+    display: flex; flex-direction: column;
+  }
+  .b-panel-title { font-size: 12px; font-weight: 600; color: #111; margin: 0 0 6px; line-height: 1.25; }
+  .b-left { flex: 0 0 352px; }
+  .b-right { flex: 1 1 auto; }
+  .b-stack { display: flex; flex-direction: column; gap: 5px; flex: 1 1 auto; min-height: 0; }
+  .b-label { font-size: 11px; font-weight: 700; color: #111; line-height: 1.25; }
+  .b-input {
+    width: 100%; height: 27px;
+    border: 1px solid #9a9a9a; border-radius: 3px;
+    background: #fff; padding: 0 7px; color: #111;
+    font: 12px "Segoe UI", Arial, sans-serif; outline: none;
+  }
+  .b-input:focus { border-color: #0072bd; box-shadow: 0 0 0 1px #0072bd; }
+  .b-input:disabled { background: #ebebeb; color: #666; }
+  .b-mono { font-family: Consolas, "Courier New", monospace; }
+  .b-select { padding: 0 4px; }
+  .b-half { width: 45%; }
+  .b-seg { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .b-seg-label { font-size: 11px; font-weight: 700; color: #111; }
+  .b-seg-opt {
+    display: inline-flex; align-items: center; gap: 4px;
+    border: 1px solid #9a9a9a; border-radius: 999px;
+    padding: 3px 10px; font-size: 11px; font-weight: 600;
+    color: #111; background: #fff; cursor: pointer;
+  }
+  .b-seg-opt input { margin: 0; accent-color: #0072bd; }
+  .b-seg-opt:has(input:checked) { border-color: #0072bd; background: #e6f2fa; }
+  .b-stack .src-data, .b-stack .src-func { display: flex; flex-direction: column; gap: 5px; }
+  #bDerWrap[data-src="data"] .src-func,
+  #bDerWrap[data-src="func"] .src-data,
+  #bIntWrap[data-src="data"] .src-func,
+  #bIntWrap[data-src="func"] .src-data { opacity: .4; }
+  #bRootG { display: flex; flex-direction: column; gap: 5px; }
+  #bRootG.dim { opacity: .4; }
+  .b-row3 { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 8px; }
+  .b-btnrow { display: flex; gap: 10px; margin-top: 2px; }
+  .b-btn {
+    height: 32px; flex: 1 1 0; border: none; border-radius: 4px;
+    background: #0072bd; color: #fff;
+    font: 600 12px "Segoe UI", Arial, sans-serif; cursor: pointer;
+  }
+  .b-btn:hover { background: #005f9e; }
+  .b-method-row { display: flex; gap: 10px; }
+  .b-method-row .b-select { flex: 1 1 auto; min-width: 0; }
+  .b-btn-inline { flex: 0 0 140px; }
+  .b-area {
+    width: 100%; border: 1px solid #9a9a9a; border-radius: 3px;
+    background: #fff; padding: 6px 8px; color: #111;
+    font: 10.5px/1.45 Consolas, "Courier New", monospace;
+    resize: none; outline: none;
+  }
+  .b-grow { flex: 1 1 auto; min-height: 90px; }
+  .b-result-top { flex: 1 1 auto; min-height: 110px; font-size: 11px; }
+  .vb-team {
+    height: 100%; padding: 14px 30px; background: #f0f0f0; color: #111;
+    display: flex; flex-direction: column; justify-content: center; gap: 6px; overflow: auto;
+  }
+  .b-team-title { text-align: center; font-size: 22px; font-weight: 700; letter-spacing: .02em; }
+  .b-team-course { text-align: center; font-size: 13px; }
+  .b-team-goal { text-align: center; font-size: 12px; }
+  .b-team-intro { text-align: center; font-size: 11.5px; }
+  .b-team-label { font-size: 12.5px; font-weight: 700; margin-top: 2px; }
+  .b-table { width: 100%; border-collapse: collapse; background: #fff; font-size: 11.5px; table-layout: fixed; }
+  .b-table th, .b-table td { border: 1px solid #b3b3b3; padding: 6px 8px; text-align: left; vertical-align: middle; }
+  .b-table th { background: #e6e6e6; font-weight: 700; }
+  .b-table th:nth-child(1) { width: 34px; text-align: center; }
+  .b-table th:nth-child(3) { width: 78px; }
+  .b-table td.c { text-align: center; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="outside">
+    <span class="badge">PROTOTYPE UI - không phải app thật</span>
+    <p class="note">Ghi chú: wireframe đề ghi hồi quy "Logarit" (app hiện có "Mũ e"). Tab Đạo hàm thêm ô chọn sai số O(h)/O(h²); mã tham chiếu hiện chưa có công thức bậc 2 nên cần bổ sung sau.</p>
+  </div>
+  <div class="window" role="application" aria-label="Mock ứng dụng Phương pháp tính">
+    <div class="titlebar">Ứng dụng Phương pháp tính - Lớp 24DTV_DKD3</div>
+    <div class="tabstrip" id="tabstrip" role="tablist" aria-label="Các tab"></div>
+    <div class="tabbody" id="tabbody"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var TABS = ['Tìm nghiệm', 'Nội suy', 'Hồi quy', 'Đạo hàm', 'Tích phân', 'Giới thiệu nhóm'];
+
+  var tabstrip = document.getElementById('tabstrip');
+  var tabbody = document.getElementById('tabbody');
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function range(a, b, n) {
+    var out = [];
+    for (var i = 0; i <= n; i++) out.push(a + (b - a) * i / n);
+    return out;
+  }
+  function tickText(v) {
+    if (Math.abs(v) < 1e-9) return '0';
+    if (Math.abs(v) >= 100) return v.toFixed(0);
+    return String(Number(v.toFixed(2)));
+  }
+
+  var PAL = { primary: '#0072bd', secondary: '#d95319', marker: '#ff0000', zero: '#111111', grid: '#d9d9d9', bg: '#ffffff' };
+
+  function svgPlot(o) {
+    var w = o.w, h = o.h;
+    var m = Object.assign({ l: 46, r: 14, t: o.title ? 30 : 14, b: 34 }, o.m || {});
+    var pw = w - m.l - m.r, ph = h - m.t - m.b;
+    function X(x) { return m.l + (x - o.xr[0]) / (o.xr[1] - o.xr[0]) * pw; }
+    function Y(y) { return m.t + ph - (y - o.yr[0]) / (o.yr[1] - o.yr[0]) * ph; }
+    var grid = o.grid || PAL.grid;
+    var s = '<svg class="chart-svg" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' + esc(o.aria || o.title || 'Đồ thị mẫu') + '">';
+    s += '<rect x="0" y="0" width="' + w + '" height="' + h + '" fill="' + (o.bg || PAL.bg) + '"/>';
+    for (var i = 0; i <= 5; i++) {
+      var gx = m.l + pw * i / 5;
+      var gvx = o.xr[0] + (o.xr[1] - o.xr[0]) * i / 5;
+      s += '<line x1="' + gx.toFixed(1) + '" y1="' + m.t + '" x2="' + gx.toFixed(1) + '" y2="' + (m.t + ph) + '" stroke="' + grid + '" stroke-width="1"/>';
+      s += '<text x="' + gx.toFixed(1) + '" y="' + (m.t + ph + 16) + '" text-anchor="middle" font-size="10" fill="#4b5563">' + tickText(gvx) + '</text>';
+    }
+    for (var j = 0; j <= 5; j++) {
+      var gy = m.t + ph - ph * j / 5;
+      var gvy = o.yr[0] + (o.yr[1] - o.yr[0]) * j / 5;
+      s += '<line x1="' + m.l + '" y1="' + gy.toFixed(1) + '" x2="' + (m.l + pw) + '" y2="' + gy.toFixed(1) + '" stroke="' + grid + '" stroke-width="1"/>';
+      s += '<text x="' + (m.l - 6) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end" font-size="10" fill="#4b5563">' + tickText(gvy) + '</text>';
+    }
+    s += '<line x1="' + m.l + '" y1="' + m.t + '" x2="' + m.l + '" y2="' + (m.t + ph) + '" stroke="#374151" stroke-width="1.3"/>';
+    s += '<line x1="' + m.l + '" y1="' + (m.t + ph) + '" x2="' + (m.l + pw) + '" y2="' + (m.t + ph) + '" stroke="#374151" stroke-width="1.3"/>';
+    (o.series || []).forEach(function (sr) {
+      if (sr.type === 'line') {
+        var pts = sr.pts.map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join(' ');
+        s += '<polyline points="' + pts + '" fill="none" stroke="' + sr.color + '" stroke-width="' + (sr.width || 2) + '" stroke-linejoin="round" stroke-linecap="round"' + (sr.dash ? ' stroke-dasharray="' + sr.dash + '"' : '') + '/>';
+      } else if (sr.type === 'dots') {
+        sr.pts.forEach(function (p) {
+          s += '<circle cx="' + X(p[0]).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="' + (sr.r || 3.6) + '" fill="' + sr.color + '"' + (sr.stroke ? ' stroke="' + sr.stroke + '" stroke-width="1"' : '') + '/>';
+        });
+      } else if (sr.type === 'squares') {
+        sr.pts.forEach(function (p) {
+          var r = sr.r || 3.6;
+          s += '<rect x="' + (X(p[0]) - r).toFixed(1) + '" y="' + (Y(p[1]) - r).toFixed(1) + '" width="' + (2 * r) + '" height="' + (2 * r) + '" fill="' + sr.color + '" stroke="' + (sr.stroke || '#111111') + '" stroke-width="1"/>';
+        });
+      }
+    });
+    if (o.title) s += '<text x="' + (m.l + pw / 2).toFixed(1) + '" y="18" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f2937">' + esc(o.title) + '</text>';
+    if (o.xlabel) s += '<text x="' + (m.l + pw / 2).toFixed(1) + '" y="' + (h - 5) + '" text-anchor="middle" font-size="10.5" fill="#374151">' + esc(o.xlabel) + '</text>';
+    if (o.ylabel) s += '<text x="12" y="' + (m.t + ph / 2).toFixed(1) + '" text-anchor="middle" font-size="10.5" fill="#374151" transform="rotate(-90 12 ' + (m.t + ph / 2).toFixed(1) + ')">' + esc(o.ylabel) + '</text>';
+    if (o.legend && o.legend.length) {
+      var items = o.legend.map(function (it) { return { label: it.label, color: it.color, dash: it.dash, w: 28 + it.label.length * 5.4 }; });
+      var total = items.reduce(function (a, it) { return a + it.w; }, 0);
+      var lx = m.l + 6;
+      var ly = m.t + 14;
+      s += '<rect x="' + (lx - 5).toFixed(1) + '" y="' + (ly - 11) + '" width="' + (total + 10).toFixed(1) + '" height="17" rx="3" fill="#ffffff" fill-opacity="0.86" stroke="' + grid + '" stroke-width="0.8"/>';
+      items.forEach(function (it) {
+        s += '<line x1="' + lx.toFixed(1) + '" y1="' + (ly - 3) + '" x2="' + (lx + 16).toFixed(1) + '" y2="' + (ly - 3) + '" stroke="' + it.color + '" stroke-width="2.4"' + (it.dash ? ' stroke-dasharray="4 3"' : '') + '/>';
+        s += '<text x="' + (lx + 21).toFixed(1) + '" y="' + ly + '" font-size="9.5" fill="#374151">' + esc(it.label) + '</text>';
+        lx += it.w;
+      });
+    }
+    return s + '</svg>';
+  }
+
+  function rootPlot() {
+    var curve = range(1, 2, 40).map(function (x) { return [x, x * x * x - x - 1]; });
+    return svgPlot({
+      w: 460, h: 420,
+      title: 'Đồ thị f(x) và nghiệm x = 1.324718',
+      xlabel: 'x', ylabel: 'f(x)', xr: [1, 2], yr: [-1.5, 5.5],
+      series: [
+        { type: 'line', pts: [[1, 0], [2, 0]], color: PAL.zero, width: 1.3, dash: '5 4' },
+        { type: 'line', pts: curve, color: PAL.primary, width: 2.1 },
+        { type: 'dots', pts: [[1.324718, 0]], color: PAL.marker, r: 4.5, stroke: '#7f1d1d' }
+      ],
+      legend: [
+        { label: 'f(x)', color: PAL.primary },
+        { label: 'y = 0', color: PAL.zero, dash: true },
+        { label: 'Nghiệm', color: PAL.marker }
+      ],
+      aria: 'Đồ thị hàm f(x) = x^3 - x - 1 và nghiệm x = 1.324718'
+    });
+  }
+
+  function interpPlot() {
+    var xs = [0.1, 0.2, 0.3, 0.4];
+    var ys = [0.09983, 0.19867, 0.29552, 0.38942];
+    var curve = range(0.1, 0.4, 30).map(function (x) { return [x, Math.sin(x)]; });
+    return svgPlot({
+      w: 460, h: 420,
+      title: 'Nội suy Newton',
+      xlabel: 'x', ylabel: 'y', xr: [0.05, 0.45], yr: [0.04, 0.43],
+      series: [
+        { type: 'line', pts: curve, color: PAL.secondary, width: 2.1 },
+        { type: 'dots', pts: xs.map(function (x, i) { return [x, ys[i]]; }), color: PAL.primary, r: 4 },
+        { type: 'squares', pts: [[0.14, 0.139543]], color: '#f2c037', stroke: '#111111', r: 4 }
+      ],
+      legend: [
+        { label: 'Dữ liệu thực', color: PAL.primary },
+        { label: 'Đa thức nội suy', color: PAL.secondary },
+        { label: 'Giá trị cần nội suy', color: '#f2c037' }
+      ],
+      aria: 'Đồ thị nội suy Newton với dữ liệu thực và điểm xq = 0.14'
+    });
+  }
+
+  function regPlot() {
+    var xs = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+    var ys = [1, 1.5, 2, 3, 4, 5, 8, 10, 13];
+    var line = range(1, 9, 20).map(function (x) { return [x, -2.0138888889 + 1.4583333333 * x]; });
+    return svgPlot({
+      w: 460, h: 420,
+      title: 'Hồi quy Tuyến tính',
+      xlabel: 'x', ylabel: 'y', xr: [0.5, 9.5], yr: [-1.5, 14],
+      series: [
+        { type: 'line', pts: line, color: PAL.secondary, width: 2.1 },
+        { type: 'dots', pts: xs.map(function (x, i) { return [x, ys[i]]; }), color: PAL.primary, r: 4 }
+      ],
+      legend: [
+        { label: 'Dữ liệu thực', color: PAL.primary },
+        { label: 'Đường hồi quy', color: PAL.secondary }
+      ],
+      aria: 'Đồ thị dữ liệu thực và đường hồi quy tuyến tính'
+    });
+  }
+
+  /* ---------- Builders cho giao diện B ---------- */
+  function bInput(val, cls, attrs) {
+    return '<input type="text" class="b-input ' + (cls || '') + '" value="' + esc(val) + '"' + (attrs || '') + '>';
+  }
+  function bSelect(opts, sel, attrs) {
+    return '<select class="b-input b-select"' + (attrs || '') + '>' + opts.map(function (o) {
+      return '<option' + (o === sel ? ' selected' : '') + '>' + esc(o) + '</option>';
+    }).join('') + '</select>';
+  }
+  function bArea(text, cls) {
+    return '<textarea class="b-area ' + (cls || '') + '" readonly>' + esc(text) + '</textarea>';
+  }
+  function bPanel(title, inner, cls) {
+    return '<div class="b-panel ' + (cls || '') + '"><div class="b-panel-title">' + title + '</div>' + inner + '</div>';
+  }
+
+  function bRoot() {
+    var result = [
+      'Phương pháp: Chia đôi',
+      'Khoảng phân ly: [1, 2]',
+      'Nghiệm x = 1.324718',
+      'f(x) = 0.000000e+00',
+      'Số lần lặp: 23',
+      'Trạng thái: Hội tụ'
+    ].join('\n');
+    return '<div class="vb-wrap">' +
+      bPanel('Nhập liệu',
+        '<div class="b-stack">' +
+          '<label class="b-label">Phương trình f(x) = 0:</label>' + bInput('x^3 - x - 1', 'b-mono') +
+          '<div id="bRootG" class="dim">' +
+            '<label class="b-label">Hàm lặp g(x) (cho phương pháp Lặp):</label>' + bInput('(x + 1)^(1/3)', 'b-mono', ' disabled') +
+          '</div>' +
+          '<div class="b-row3">' +
+            '<div><label class="b-label">Cận dưới a:</label>' + bInput('1') + '</div>' +
+            '<div><label class="b-label">Cận trên b:</label>' + bInput('2') + '</div>' +
+            '<div><label class="b-label">Sai số:</label>' + bInput('1e-6') + '</div>' +
+          '</div>' +
+          '<label class="b-label">Điểm bắt đầu x0 (bỏ trống = trung điểm [a,b]):</label>' + bInput('', 'b-mono b-half') +
+          '<label class="b-label">Phương pháp tìm nghiệm:</label>' + bSelect(['Chia đôi', 'Lặp', 'Newton tiếp tuyến'], 'Chia đôi', ' id="bRootMethod"') +
+          '<div class="b-btnrow"><button type="button" class="b-btn">Tìm nghiệm</button><button type="button" class="b-btn">Vẽ đồ thị</button></div>' +
+          '<label class="b-label">Kết quả:</label>' + bArea(result, 'b-grow') +
+        '</div>', 'b-left') +
+      bPanel('Đồ thị hàm số', '<div class="chart-wrap">' + rootPlot() + '</div>', 'b-right') +
+    '</div>';
+  }
+
+  function bInterp() {
+    var result = [
+      'Phương pháp: Newton',
+      'Đa thức nội suy: P(x) = -0.16*x^3 - 0.0035*x^2 + 1.00065*x - 4e-05',
+      'Giá trị nội suy:',
+      '  x = 0.14  ->  P(x) = 0.13954336'
+    ].join('\n');
+    return '<div class="vb-wrap">' +
+      bPanel('Nhập liệu nội suy',
+        '<div class="b-stack">' +
+          '<label class="b-label">Dữ liệu x:</label>' + bInput('[0.1 0.2 0.3 0.4]', 'b-mono') +
+          '<label class="b-label">Dữ liệu y:</label>' + bInput('[0.09983 0.19867 0.29552 0.38942]', 'b-mono') +
+          '<label class="b-label">Phương pháp nội suy:</label>' + bSelect(['Newton', 'Lagrange'], 'Newton') +
+          '<label class="b-label">Giá trị cần nội suy xq:</label>' + bInput('0.14', 'b-mono') +
+          '<div class="b-btnrow"><button type="button" class="b-btn">Tính nội suy và vẽ đồ thị</button></div>' +
+          '<label class="b-label">Kết quả:</label>' + bArea(result, 'b-grow') +
+        '</div>', 'b-left') +
+      bPanel('Đồ thị nội suy', '<div class="chart-wrap">' + interpPlot() + '</div>', 'b-right') +
+    '</div>';
+  }
+
+  function bReg() {
+    var result = [
+      'Phương pháp: Tuyến tính (y = a0 + a1*x)',
+      'Phương trình hồi quy: y = -2.01389 + 1.45833*x',
+      'R^2 = 0.914361',
+      'Dự đoán:',
+      '  x = 5  ->  y = 5.277777778'
+    ].join('\n');
+    return '<div class="vb-wrap">' +
+      bPanel('Nhập liệu hồi quy',
+        '<div class="b-stack">' +
+          '<label class="b-label">Dữ liệu x:</label>' + bInput('[1 2 3 4 5 6 7 8 9]', 'b-mono') +
+          '<label class="b-label">Dữ liệu y:</label>' + bInput('[1 1.5 2 3 4 5 8 10 13]', 'b-mono') +
+          '<label class="b-label">Phương pháp hồi quy:</label>' + bSelect(['Tuyến tính', 'Hàm mũ', 'Mũ e'], 'Tuyến tính') +
+          '<label class="b-label">Giá trị cần dự đoán xq:</label>' + bInput('5', 'b-mono') +
+          '<div class="b-btnrow"><button type="button" class="b-btn">Tính hồi quy và vẽ đồ thị</button></div>' +
+          '<label class="b-label">Kết quả:</label>' + bArea(result, 'b-grow') +
+        '</div>', 'b-left') +
+      bPanel('Đồ thị hồi quy', '<div class="chart-wrap">' + regPlot() + '</div>', 'b-right') +
+    '</div>';
+  }
+
+  function bDer() {
+    var result = [
+      'Nguồn: Dữ liệu x,y',
+      'Phương pháp: Xấp xỉ trung tâm',
+      'Sai số: O(h²)',
+      'Điểm tính: x0 = 0.5',
+      'Bước lưới: h1 = 0.2, h2 = 0.2',
+      "Đạo hàm xấp xỉ f'(x0) = 1.17675"
+    ].join('\n');
+    return '<div class="vb-wrap" id="bDerWrap" data-src="data">' +
+      bPanel('Nhập liệu đạo hàm',
+        '<div class="b-stack">' +
+          '<div class="b-seg" role="radiogroup" aria-label="Nguồn dữ liệu">' +
+            '<span class="b-seg-label">Nguồn:</span>' +
+            '<label class="b-seg-opt"><input type="radio" name="bDerSrc" value="data" checked><span>Dữ liệu x,y</span></label>' +
+            '<label class="b-seg-opt"><input type="radio" name="bDerSrc" value="func"><span>Hàm số</span></label>' +
+          '</div>' +
+          '<div class="src-data">' +
+            '<label class="b-label">Dữ liệu x (tăng dần, không trùng):</label>' + bInput('[0.1 0.3 0.5 0.7 0.9]', 'b-mono') +
+            '<label class="b-label">Dữ liệu y:</label>' + bInput('[0.1002 0.3047 0.5236 0.7754 1.1198]', 'b-mono') +
+          '</div>' +
+          '<div class="src-func">' +
+            '<label class="b-label">Hàm số f(x):</label>' + bInput('sin(x)', 'b-mono', ' disabled') +
+            '<label class="b-label">Bước h:</label>' + bInput('1e-3', '', ' disabled') +
+          '</div>' +
+          '<label class="b-label">Chọn giá trị sai số O(h) hoặc O(h²):</label>' +
+          bSelect(['O(h)', 'O(h²)'], 'O(h²)') +
+          '<label class="b-label">Nhập giá trị cần tính đạo hàm:</label>' + bInput('0.5', 'b-mono') +
+          '<label class="b-label">Chọn phương pháp đạo hàm:</label>' +
+          '<div class="b-method-row">' + bSelect(['Xấp xỉ tiến', 'Xấp xỉ lùi', 'Xấp xỉ trung tâm'], 'Xấp xỉ trung tâm') + '<button type="button" class="b-btn b-btn-inline">Tính đạo hàm</button></div>' +
+        '</div>', 'b-left') +
+      bPanel('Kết quả',
+        '<div class="b-stack">' +
+          '<label class="b-label">Kết quả tính toán:</label>' +
+          bArea(result, 'b-result-top') +
+        '</div>', 'b-right') +
+    '</div>';
+  }
+
+  function bInt() {
+    var result = [
+      'Phương pháp: Simpson 1/3',
+      'Hàm số: f(x) = x^3*sin(x)',
+      'Cận tích phân: a = 0, b = 1',
+      'Số khoảng chia N = 10',
+      'Bước chia h = 0.1',
+      'Tích phân I = 0.1771023216'
+    ].join('\n');
+    return '<div class="vb-wrap" id="bIntWrap" data-src="func">' +
+      bPanel('Nhập liệu tích phân',
+        '<div class="b-stack">' +
+          '<div class="b-seg" role="radiogroup" aria-label="Nguồn dữ liệu">' +
+            '<span class="b-seg-label">Nguồn:</span>' +
+            '<label class="b-seg-opt"><input type="radio" name="bIntSrc" value="data"><span>Hình thang (x,y)</span></label>' +
+            '<label class="b-seg-opt"><input type="radio" name="bIntSrc" value="func" checked><span>Hàm số</span></label>' +
+          '</div>' +
+          '<div class="src-data">' +
+            '<label class="b-label">Dữ liệu x (cho Hình thang x,y):</label>' + bInput('[0 0.25 0.5 0.75 1]', 'b-mono', ' disabled') +
+            '<label class="b-label">Dữ liệu y (cho Hình thang x,y):</label>' + bInput('[0 0.0625 0.25 0.5625 1]', 'b-mono', ' disabled') +
+          '</div>' +
+          '<div class="src-func">' +
+            '<label class="b-label">Hàm số f(x):</label>' + bInput('x^3*sin(x)', 'b-mono') +
+            '<label class="b-label">Phương pháp tích phân:</label>' +
+            bSelect(['Hình thang (hàm số)', 'Simpson 1/3', 'Simpson 3/8'], 'Simpson 1/3') +
+            '<div class="b-row3">' +
+              '<div><label class="b-label">Cận dưới a:</label>' + bInput('0') + '</div>' +
+              '<div><label class="b-label">Cận trên b:</label>' + bInput('1') + '</div>' +
+              '<div><label class="b-label">Số khoảng chia N:</label>' + bInput('10') + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="b-btnrow"><button type="button" class="b-btn">Tính tích phân</button></div>' +
+        '</div>', 'b-left') +
+      bPanel('Kết quả',
+        '<div class="b-stack">' +
+          '<label class="b-label">Kết quả tính toán:</label>' +
+          bArea(result, 'b-result-top') +
+        '</div>', 'b-right') +
+    '</div>';
+  }
+
+  function bTeam() {
+    var rows = [
+      ['1', 'Lê Phúc Duy', '24207072', 'Trưởng nhóm — tab Tìm nghiệm, tab Giới thiệu nhóm'],
+      ['2', 'Đoàn Xuân Nguyên', '24207077', 'Tab Nội suy, tab Đạo hàm'],
+      ['3', 'Nguyễn Nhật Thanh', '24207083', 'Tab Hồi quy'],
+      ['4', 'Đặng Hữu Trung Kiên', '24207055', 'Tab Tích phân']
+    ];
+    return '<div class="vb-team">' +
+      '<div class="b-team-title">GIỚI THIỆU NHÓM</div>' +
+      '<div class="b-team-course">Môn học: Thực hành Phương pháp tính và MATLAB  |  Lớp: 24DTV_DKD3</div>' +
+      '<div class="b-team-goal">Mục tiêu: xây dựng ứng dụng MATLAB giải các bài toán Phương pháp tính gồm tìm nghiệm, nội suy, hồi quy, đạo hàm và tích phân.</div>' +
+      '<div class="b-team-intro">Ứng dụng gồm 6 tab: Tìm nghiệm, Nội suy, Hồi quy, Đạo hàm, Tích phân, Giới thiệu nhóm.</div>' +
+      '<div class="b-team-label">Danh sách thành viên và nhiệm vụ:</div>' +
+      '<table class="b-table">' +
+        '<thead><tr><th>TT</th><th>Họ và tên</th><th>MSSV</th><th>Nhiệm vụ chính</th></tr></thead>' +
+        '<tbody>' + rows.map(function (r) {
+          return '<tr>' + r.map(function (c, i) {
+            return '<td' + (i === 0 || i === 2 ? ' class="c"' : '') + '>' + esc(c) + '</td>';
+          }).join('') + '</tr>';
+        }).join('') + '</tbody>' +
+      '</table>' +
+    '</div>';
+  }
+
+  var RENDER = [bRoot, bInterp, bReg, bDer, bInt, bTeam];
+  var state = { tab: 0 };
+
+  function syncRoot() {
+    var sel = document.getElementById('bRootMethod');
+    var grp = document.getElementById('bRootG');
+    if (!sel || !grp) return;
+    var dim = sel.value === 'Chia đôi';
+    grp.classList.toggle('dim', dim);
+    var input = grp.querySelector('input');
+    if (input) input.disabled = dim;
+  }
+
+  function syncSource(wrapId, radioName) {
+    var wrap = document.getElementById(wrapId);
+    if (!wrap) return;
+    var checked = wrap.querySelector('input[name="' + radioName + '"]:checked');
+    var src = checked ? checked.value : 'data';
+    wrap.dataset.src = src;
+    [['data', '.src-data'], ['func', '.src-func']].forEach(function (pair) {
+      var block = wrap.querySelector(pair[1]);
+      if (!block) return;
+      var off = pair[0] !== src;
+      var fields = block.querySelectorAll('input, select');
+      for (var i = 0; i < fields.length; i++) fields[i].disabled = off;
+    });
+  }
+
+  function sync() {
+    syncRoot();
+    syncSource('bDerWrap', 'bDerSrc');
+    syncSource('bIntWrap', 'bIntSrc');
+  }
+
+  function renderTabs() {
+    tabstrip.innerHTML = TABS.map(function (t, i) {
+      return '<button type="button" class="tab-btn' + (i === state.tab ? ' active' : '') + '" data-tab="' + i + '" role="tab" aria-selected="' + (i === state.tab) + '">' + esc(t) + '</button>';
+    }).join('');
+  }
+
+  function render() {
+    renderTabs();
+    tabbody.innerHTML = RENDER[state.tab]();
+    tabbody.scrollTop = 0;
+    sync();
+  }
+
+  tabstrip.addEventListener('click', function (e) {
+    var btn = e.target.closest('.tab-btn');
+    if (!btn) return;
+    state.tab = Number(btn.dataset.tab);
+    render();
+  });
+
+  tabbody.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.id === 'bRootMethod' || t.name === 'bDerSrc' || t.name === 'bIntSrc') sync();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
