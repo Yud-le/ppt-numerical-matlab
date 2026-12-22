@@ -165,3 +165,15 @@ function RootBtnPlotPushed(app, event)
         app.RootAreaResult.Value = {['LỖI: ' err.message]};
     end
 end
+
+function RootDropMethodValueChanged(app, event)
+    if strcmp(app.RootDropMethod.Value, 'Chia đôi')
+        app.RootLabelG.Enable = 'off';
+        app.RootEditG.Enable = 'off';
+        app.RootEditG.Editable = 'off';
+    else
+        app.RootLabelG.Enable = 'on';
+        app.RootEditG.Enable = 'on';
+        app.RootEditG.Editable = 'on';
+    end
+end

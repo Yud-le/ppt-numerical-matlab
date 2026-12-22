@@ -153,6 +153,34 @@ resF = differentiateData(x, y, 'forward', 0.3);
 assertClose(resF.derivative, (y(3) - y(2)) / 0.2, 1e-12, 'Tiến');
 resB = differentiateData(x, y, 'backward', 0.3);
 assertClose(resB.derivative, (y(2) - y(1)) / 0.2, 1e-12, 'Lùi');
+% Bậc O(h²) trên lưới không đều với y = x.^2 (công thức 3 điểm chính xác với đa thức bậc 2).
+xn = [0 0.1 0.4 1.0 1.5];
+yn = xn.^2;
+resF2 = differentiateData(xn, yn, 'forward', 0.4, 'O(h²)');
+assertClose(resF2.derivative, 0.8, 1e-9, 'Tiến O(h²) lưới không đều');
+resB2 = differentiateData(xn, yn, 'backward', 0.4, 'O(h²)');
+assertClose(resB2.derivative, 0.8, 1e-9, 'Lùi O(h²) lưới không đều');
+allF2 = differentiateData(xn, yn, 'forward', [], 'O(h²)');
+assertClose(allF2.derivative, 2 * allF2.x, 1e-9, 'Tiến O(h²) toàn bộ nút');
+assertClose(allF2.x, xn(1:end-2), 1e-12, 'Chỉ số tiến O(h²)');
+allB2 = differentiateData(xn, yn, 'backward', [], 'O(h²)');
+assertClose(allB2.derivative, 2 * allB2.x, 1e-9, 'Lùi O(h²) toàn bộ nút');
+assertClose(allB2.x, xn(3:end), 1e-12, 'Chỉ số lùi O(h²)');
+resC1 = differentiateData(xn, yn, 'central', 0.4, 'O(h)');
+assertClose(resC1.derivative, 0.8, 1e-9, 'Trung tâm luôn O(h²)');
+assertError(@() differentiateData(xn, yn, 'forward', 1.0, 'O(h²)'), ...
+    'DifferentiateData:NoForwardNeighbor');
+assertError(@() differentiateData(xn, yn, 'backward', 0.1, 'O(h²)'), ...
+    'DifferentiateData:NoBackwardNeighbor');
+assertError(@() differentiateData(xn, yn, 'forward', 0.4, 'O(h^3)'), ...
+    'DifferentiateData:InvalidOrder');
+% Lưới 2 nút: O(h²) tiến/lùi toàn bộ nút phải báo thiếu nút.
+x2 = [0 1];
+y2 = x2.^2;
+assertError(@() differentiateData(x2, y2, 'forward', [], 'O(h²)'), ...
+    'DifferentiateData:NotEnoughNodes');
+assertError(@() differentiateData(x2, y2, 'backward', [], 'O(h²)'), ...
+    'DifferentiateData:NotEnoughNodes');
 end
 
 function checkDifferentiateFunction()
@@ -165,6 +193,17 @@ assertClose(trungtam, 4, 1e-7, 'Trung tâm x^2 tại x=2');
 assertClose(tien, cos(0.5), 1e-5, 'Tiến sin tại x=0.5');
 assertClose(lui, cos(0.5), 1e-5, 'Lùi sin tại x=0.5');
 assertClose(trungtam, cos(0.5), 1e-7, 'Trung tâm sin tại x=0.5');
+% Bậc O(h) và O(h²) tường minh.
+[tien, lui, trungtam] = differentiateFunction(f, 2, 1e-4, 'O(h)');
+assertClose(tien, 4 + 1e-4, 1e-8, 'Tiến O(h) x^2 tại x=2');
+assertClose(lui, 4 - 1e-4, 1e-8, 'Lùi O(h) x^2 tại x=2');
+assertClose(trungtam, 4, 1e-8, 'Trung tâm O(h) vẫn là O(h²)');
+[tien, lui, trungtam] = differentiateFunction(f, 2, 1e-4, 'O(h²)');
+assertClose(tien, 4, 1e-8, 'Tiến O(h²) x^2 tại x=2');
+assertClose(lui, 4, 1e-8, 'Lùi O(h²) x^2 tại x=2');
+assertClose(trungtam, 4, 1e-8, 'Trung tâm O(h²) x^2 tại x=2');
+assertError(@() differentiateFunction(f, 2, 1e-4, 'O(h^3)'), ...
+    'DifferentiateFunction:InvalidOrder');
 end
 
 function checkIntegrateTrapezoidData()

@@ -1,9 +1,14 @@
-function result = differentiateData(x, y, method, xq)
-% Differentiate tabulated data with forward, backward, or central differences.
+function result = differentiateData(x, y, method, xq, order)
+% Dao ham du lieu x,y bang sai phan tien, lui hoac trung tam.
+% order = 'O(h)' (mac dinh) hoac 'O(h²)'; xap xi trung tam luon la O(h²).
 if nargin < 3
     error('DifferentiateData:MissingInput', 'Can nhap x, y va phuong phap.');
 end
 method = normalizeMethod(method);
+if nargin < 5 || isempty(order)
+    order = 'O(h)';
+end
+order = normalizeOrder(order);
 [x, y] = validateData(x, y);
 
 dx = diff(x);
@@ -23,9 +28,25 @@ if ~hasQuery
     n = numel(x);
     switch method
         case 'forward'
-            idx = 1:n-1;
+            if strcmp(order, 'O(h²)')
+                if n < 3
+                    error('DifferentiateData:NotEnoughNodes', ...
+                        'Can it nhat 3 nut de xap xi tien bac 2.');
+                end
+                idx = 1:n-2;
+            else
+                idx = 1:n-1;
+            end
         case 'backward'
-            idx = 2:n;
+            if strcmp(order, 'O(h²)')
+                if n < 3
+                    error('DifferentiateData:NotEnoughNodes', ...
+                        'Can it nhat 3 nut de xap xi lui bac 2.');
+                end
+                idx = 3:n;
+            else
+                idx = 2:n;
+            end
         case 'central'
             if n < 3
                 error('DifferentiateData:NotEnoughNodes', ...
@@ -37,7 +58,7 @@ if ~hasQuery
     hLeft = zeros(1, numel(idx));
     hRight = zeros(1, numel(idx));
     for k = 1:numel(idx)
-        [d(k), hLeft(k), hRight(k)] = derivativeAtIndex(x, y, idx(k), method);
+        [d(k), hLeft(k), hRight(k)] = derivativeAtIndex(x, y, idx(k), method, order);
     end
     result = struct('derivative', d, 'x', x(idx), ...
         'hLeft', hLeft, 'hRight', hRight, 'method', method);
@@ -61,7 +82,7 @@ if abs(x(i) - xq) > queryTol
         'Gia tri can tinh dao ham phai trung voi mot nut trong du lieu x.');
 end
 
-[d, hLeft, hRight] = derivativeAtIndex(x, y, i, method);
+[d, hLeft, hRight] = derivativeAtIndex(x, y, i, method, order);
 result = struct('derivative', d, 'x', x(i), ...
     'hLeft', hLeft, 'hRight', hRight, 'method', method);
 end
@@ -78,6 +99,19 @@ method = lower(strtrim(method));
 if ~any(strcmp(method, {'forward', 'backward', 'central'}))
     error('DifferentiateData:InvalidMethod', ...
         'Phuong phap phai la forward, backward hoac central.');
+end
+end
+
+function order = normalizeOrder(order)
+if isstring(order) && isscalar(order)
+    order = char(order);
+end
+if ischar(order)
+    order = strtrim(order);
+end
+if ~ischar(order) || ~any(strcmp(order, {'O(h)', 'O(h²)'}))
+    error('DifferentiateData:InvalidOrder', ...
+        'Gia tri sai so phai la ''O(h)'' hoac ''O(h²)''.');
 end
 end
 
@@ -98,7 +132,7 @@ if ~isreal(x) || ~isreal(y) || any(~isfinite(x)) || any(~isfinite(y))
 end
 end
 
-function [d, hLeft, hRight] = derivativeAtIndex(x, y, i, method)
+function [d, hLeft, hRight] = derivativeAtIndex(x, y, i, method, order)
 n = numel(x);
 hLeft = NaN;
 hRight = NaN;
@@ -111,17 +145,41 @@ end
 
 switch method
     case 'forward'
-        if i >= n
-            error('DifferentiateData:NoForwardNeighbor', ...
-                'Khong co nut ben phai de xap xi tien tai x = %.10g.', x(i));
+        if strcmp(order, 'O(h²)')
+            if i + 2 > n
+                error('DifferentiateData:NoForwardNeighbor', ...
+                    'Khong du nut ben phai de xap xi tien bac 2 tai x = %.10g.', x(i));
+            end
+            h1 = hRight;
+            h2 = x(i + 2) - x(i + 1);
+            d = -(2*h1 + h2) / (h1 * (h1 + h2)) * y(i) ...
+                + (h1 + h2) / (h1 * h2) * y(i + 1) ...
+                - h1 / (h2 * (h1 + h2)) * y(i + 2);
+        else
+            if i >= n
+                error('DifferentiateData:NoForwardNeighbor', ...
+                    'Khong co nut ben phai de xap xi tien tai x = %.10g.', x(i));
+            end
+            d = (y(i + 1) - y(i)) / hRight;
         end
-        d = (y(i + 1) - y(i)) / hRight;
     case 'backward'
-        if i <= 1
-            error('DifferentiateData:NoBackwardNeighbor', ...
-                'Khong co nut ben trai de xap xi lui tai x = %.10g.', x(i));
+        if strcmp(order, 'O(h²)')
+            if i - 2 < 1
+                error('DifferentiateData:NoBackwardNeighbor', ...
+                    'Khong du nut ben trai de xap xi lui bac 2 tai x = %.10g.', x(i));
+            end
+            h1 = x(i - 1) - x(i - 2);
+            h2 = hLeft;
+            d = h2 / (h1 * (h1 + h2)) * y(i - 2) ...
+                - (h1 + h2) / (h1 * h2) * y(i - 1) ...
+                + (h1 + 2*h2) / (h2 * (h1 + h2)) * y(i);
+        else
+            if i <= 1
+                error('DifferentiateData:NoBackwardNeighbor', ...
+                    'Khong co nut ben trai de xap xi lui tai x = %.10g.', x(i));
+            end
+            d = (y(i) - y(i - 1)) / hLeft;
         end
-        d = (y(i) - y(i - 1)) / hLeft;
     case 'central'
         if i <= 1 || i >= n
             error('DifferentiateData:NoCentralNeighbors', ...
