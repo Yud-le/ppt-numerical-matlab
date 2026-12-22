@@ -18,8 +18,8 @@ Các tệp trong thư mục con ghi kèm đường dẫn thư mục con; các t�
 | `interpolation/interpolateNewton.m` | Nội suy Newton (tỉ sai phân), trả giá trị, hệ số đa thức, chuỗi hiển thị | Nội suy | Nguyên | Mã ôn thi của Duy (hiệu chỉnh) |
 | `interpolation/interpolateLagrange.m` | Nội suy Lagrange, trả giá trị, hệ số đa thức, chuỗi hiển thị | Nội suy | Nguyên | Mã ôn thi của Duy (hiệu chỉnh) |
 | `interpolation/formatPolynomial.m` | Định dạng đa thức thành chuỗi — **dùng chung** | Nội suy | Nguyên | Giữ từ bản trước |
-| `derivative/differentiateData.m` | Đạo hàm từ dữ liệu `x,y` (tiến, lùi, trung tâm) | Đạo hàm | Nguyên | Giữ từ bản trước |
-| `derivative/differentiateFunction.m` | Đạo hàm hàm số `f(x)` tại `x`, trả về xấp xỉ tiến, lùi, trung tâm | Đạo hàm | Nguyên | Mã ôn thi của Duy (hiệu chỉnh) |
+| `derivative/differentiateData.m` | Đạo hàm từ dữ liệu `x,y` (tiến, lùi, trung tâm); tham số tùy chọn `order` (`'O(h)'` mặc định hoặc `'O(h²)'`, trung tâm luôn O(h²)) | Đạo hàm | Nguyên | Giữ từ bản trước |
+| `derivative/differentiateFunction.m` | Đạo hàm hàm số `f(x)` tại `x`, trả về xấp xỉ tiến, lùi, trung tâm; tham số tùy chọn `order` (`'O(h²)'` mặc định hoặc `'O(h)'`, trung tâm luôn O(h²)) | Đạo hàm | Nguyên | Mã ôn thi của Duy (hiệu chỉnh) |
 | `regression/regressLinear.m` | Hồi quy tuyến tính `y = a0 + a1*x`, trả thêm `R^2` | Hồi quy | Thanh | Mã ôn thi của Duy (hiệu chỉnh) |
 | `regression/regressPower.m` | Hồi quy hàm mũ `y = a*x^b` (log10), trả thêm `R^2`; báo lỗi khi `x <= 0` hoặc `y <= 0` | Hồi quy | Thanh | Mã ôn thi của Duy (hiệu chỉnh) |
 | `regression/regressExponential.m` | Hồi quy mũ e `y = a*e^(bx)` (log một phía) | Hồi quy | Thanh | Giữ từ bản trước |
@@ -35,8 +35,9 @@ Các tệp trong thư mục con ghi kèm đường dẫn thư mục con; các t�
 
 - 10 hàm dựa trên mã ôn thi của trưởng nhóm: `rootBisection`, `rootFixedPoint`, `rootNewton`, `interpolateNewton`, `interpolateLagrange`, `regressLinear`, `regressPower`, `differentiateFunction`, `integrateTrapezoidFunction`, `integrateSimpson13`.
 - `parseNumericVector.m`, `parseNumericScalar.m`, `parseFunctionExpression.m` và `formatPolynomial.m` là mã dùng chung. Các hàm phương pháp gọi đến chúng, nên khi chép vào thư mục làm việc phải chép đủ cả nhóm này.
-- `interpolateNewton.m` và `interpolateLagrange.m` trả về struct gồm `value`, `polyCoeffs`, `polyText` (dùng `formatPolynomial`); `regressLinear.m` và `regressPower.m` trả về struct có `r2`.
-- `differentiateFunction(f, x, h)` trả về ba giá trị `[df_tien, df_lui, df_trungtam]`; `rootFixedPoint(f, g, a, b, tol)` trả về `[root, iterations, converged]`.
+- `interpolateNewton.m` và `interpolateLagrange.m` trả về struct gồm `value`, `polyCoeffs`, `polyText` (dùng `formatPolynomial`); `regressLinear.m`, `regressPower.m` và `regressExponential.m` trả về struct có `r2` (`regressPower.m` và `regressExponential.m` có thêm `r2Transform`).
+- `differentiateFunction(f, x, h, order)` trả về ba giá trị `[df_tien, df_lui, df_trungtam]` (`order` mặc định `'O(h²)'`, trung tâm luôn O(h²)); `differentiateData(x, y, method, xq, order)` nhận `method` là `'forward'`, `'backward'` hoặc `'central'` và `order` tùy chọn (mặc định `'O(h)'`, trung tâm luôn O(h²)); hàm trả về struct có `derivative`, `x`, `hLeft`, `hRight`, `method`; nếu `xq` rỗng thì tính cho toàn bộ nút; cả hai hàm báo lỗi nếu `order` không phải `'O(h)'` hoặc `'O(h²)'`; `rootFixedPoint(f, g, a, b, tol)` trả về `[root, iterations, converged]`.
+- Các kiểm thử trong `tests/run_tests.m` bao gồm kiểm thử tham số `order` của `differentiateFunction` và `differentiateData`.
 - Các hàm phương pháp báo lỗi bằng `error(mã_lỗi, thông_điệp)`; giao diện bắt lỗi bằng `try/catch` và hiển thị `err.message`.
 
-Lưu ý: các hàm không tự kiểm tra dữ liệu đầu vào — việc kiểm tra nằm ở callback của app; gọi trực tiếp cần dữ liệu hợp lệ.
+Lưu ý: một số hàm có kiểm tra đầu vào cơ bản (ví dụ `differentiateData`, `differentiateFunction`, các hàm hồi quy và tích phân), nhưng callback vẫn kiểm tra dữ liệu người dùng; gọi trực tiếp cần dữ liệu hợp lệ.
