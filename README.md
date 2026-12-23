@@ -6,6 +6,8 @@
 
 Mở tệp `.mlapp` trong `app/` bằng MATLAB R2021a hoặc phiên bản mới hơn. Nhấn Run.
 
+Ứng dụng được xây dựng và kiểm thử trên MATLAB R2026a.
+
 ## Chạy kiểm thử
 
 Chạy lệnh này trong terminal tại thư mục gốc của kho mã:
