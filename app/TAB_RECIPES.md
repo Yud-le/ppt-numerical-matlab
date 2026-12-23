@@ -224,14 +224,14 @@ Callback: `app/callbacks/introCallbacks.m` (`startupFcn`). Thành phần đặt 
 
 | Thành phần (Loại) | Tên chính xác | Position | Thuộc tính chính | Ý nghĩa |
 | --- | --- | --- | --- | --- |
-| Label | `TeamLabelTitle` | `[110 500 680 34]` | Text: `GIỚI THIỆU NHÓM`, FontSize 22, FontWeight bold, HorizontalAlignment center | Tiêu đề tab |
-| Label | `TeamLabelCourse` | `[110 470 680 24]` | Text: `Môn học: Thực hành Phương pháp tính và MATLAB  \|  Lớp: 24DTV_DKD3`, FontSize 14, HorizontalAlignment center | Thông tin môn học, lớp |
-| Label | `TeamLabelGoal` | `[110 442 680 22]` | Text: `Mục tiêu: xây dựng ứng dụng MATLAB giải các bài toán Phương pháp tính gồm tìm nghiệm, nội suy, hồi quy, đạo hàm và tích phân.`, FontSize 12, HorizontalAlignment center | Mục tiêu nhóm |
-| Label | `TeamLabelIntro` | `[110 414 680 22]` | Text: `Ứng dụng gồm 6 tab: Tìm nghiệm, Nội suy, Hồi quy, Đạo hàm, Tích phân, Giới thiệu nhóm.`, FontSize 12, HorizontalAlignment center | Giới thiệu ứng dụng |
-| Label | `TeamLabelMembers` | `[110 380 680 22]` | Text: `Danh sách thành viên và nhiệm vụ:`, FontSize 14, FontWeight bold | Nhãn bảng thành viên |
-| UITable | `TeamTable` | `[110 190 680 180]` | ColumnName: `{'TT', 'Họ và tên', 'MSSV', 'Nhiệm vụ chính'}`; Data: điền giống bảng trong `startupFcn` (sẽ được ghi lại khi chạy) | Bảng 4 thành viên và phân công |
+| Label | `TeamLabelTitle` | `[40 389 820 34]` | Text: `GIỚI THIỆU NHÓM`, FontSize 22, FontWeight bold, HorizontalAlignment center | Tiêu đề tab |
+| Label | `TeamLabelCourse` | `[40 357 820 24]` | Text: `Môn học: Thực hành Phương pháp tính và MATLAB  \|  Lớp: 24DTV_DKD3`, FontSize 13, HorizontalAlignment center | Thông tin môn học, lớp |
+| Label | `TeamLabelGoal` | `[40 329 820 22]` | Text: `Mục tiêu: xây dựng ứng dụng MATLAB giải các bài toán Phương pháp tính gồm tìm nghiệm, nội suy, hồi quy, đạo hàm và tích phân.`, FontSize 12, HorizontalAlignment center | Mục tiêu nhóm |
+| Label | `TeamLabelIntro` | `[40 303 820 22]` | Text: `Ứng dụng gồm 6 tab: Tìm nghiệm, Nội suy, Hồi quy, Đạo hàm, Tích phân, Giới thiệu nhóm.`, FontSize 12, HorizontalAlignment center | Giới thiệu ứng dụng |
+| Label | `TeamLabelMembers` | `[40 275 820 22]` | Text: `Danh sách thành viên và nhiệm vụ:`, FontSize 13, FontWeight bold | Nhãn bảng thành viên |
+| UITable | `TeamTable` | `[40 153 820 118]` | ColumnName: `{'TT', 'Họ và tên', 'MSSV', 'Nhiệm vụ chính'}`; ColumnWidth: `{36, 308, 88, 382}`; RowName: `{}` (không hiện cột số dòng); FontSize 11; Data: điền giống bảng trong `startupFcn` (sẽ được ghi lại khi chạy) | Bảng 4 thành viên và phân công |
 
-Dữ liệu bảng được gán trong `startupFcn` (xem `app/callbacks/introCallbacks.m`). Tab không còn khung `Thông tin nhóm`.
+Khối nội dung rộng 820 (x=40) và được canh giữa theo chiều dọc trong vùng tab 900×577 (lề trên/dưới khoảng 153 px), theo `docs/prototype-ui-redesign.html` (`.vb-team`, `.b-table`). Bảng không có cột số dòng, cột `TT` và `MSSV` hẹp, chiều cao bảng vừa khít tiêu đề và 4 dòng dữ liệu. Dữ liệu bảng được gán trong `startupFcn` (xem `app/callbacks/introCallbacks.m`). Tab không còn khung `Thông tin nhóm`. App đặt `app.UIFigure.AutoResizeChildren = 'off'` trong `createComponents` để bố cục giữ cố định 900×600 khi cửa sổ đổi kích thước (bảng không bị giãn khung trong khi `ColumnWidth` giữ nguyên).
 
 ## 8. Ghi chú chung
 
