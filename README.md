@@ -4,7 +4,7 @@
 
 ## Mở ứng dụng
 
-Mở tệp `.mlapp` trong `app/` bằng MATLAB R2021a hoặc phiên bản mới hơn. Nhấn Run.
+Mở tệp `.mlapp` trong `app/` bằng MATLAB R2025a hoặc phiên bản mới hơn. Nhấn Run.
 
 Ứng dụng được xây dựng và kiểm thử trên MATLAB R2026a.
 
