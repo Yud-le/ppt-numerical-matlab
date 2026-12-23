@@ -36,10 +36,10 @@ Script chạy một assert cho mỗi phương pháp.
 
 | Thành viên                | Các tab được phụ trách      | Nội dung báo cáo                                                                                                                |
 | ------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Lê Phúc Duy (Trưởng nhóm) | Tìm nghiệm, Giới thiệu nhóm | Bìa, giới thiệu đề tài, danh sách thành viên; thuật toán và kết quả cho tab Tìm nghiệm; sử dụng GitHub; phụ trách đánh giá nhóm |
-| Đoàn Xuân Nguyên          | Nội suy, Đạo hàm            | Thuật toán và kết quả cho cả hai tab                                                                                            |
-| Nguyễn Nhật Thanh         | Hồi quy                     | Thuật toán và kết quả                                                                           |
-| Đặng Hữu Trung Kiên       | Tích phân                   | Thuật toán và kết quả cho tab                                                                                                   |
+| Lê Phúc Duy (Trưởng nhóm) | Tìm nghiệm, Giới thiệu nhóm | Thuật toán và kết quả cho tab Tìm nghiệm, phụ trách đánh giá nhóm và viết báo cáo tổng|
+| Đoàn Xuân Nguyên          | Nội suy, Đạo hàm            | Thuật toán và kết quả cho cả hai tab Nội suy và Đạo hàm                                                                                            |
+| Nguyễn Nhật Thanh         | Hồi quy                     | Thuật toán và kết quả cho tab Hồi quy                                                                           |
+| Đặng Hữu Trung Kiên       | Tích phân                   | Thuật toán và kết quả cho tab Tích phân                                                                                                  |
 
 
 Xem [TEAM-PLAN.md](TEAM-PLAN.md) để biết đầy đủ phân công công việc, các mốc, quy trình làm việc với Git và quy trình kiểm thử.
