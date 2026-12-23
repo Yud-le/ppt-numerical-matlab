@@ -231,7 +231,7 @@ Callback: `app/callbacks/introCallbacks.m` (`startupFcn`). Thành phần đặt 
 | Label | `TeamLabelMembers` | `[40 275 820 22]` | Text: `Danh sách thành viên và nhiệm vụ:`, FontSize 13, FontWeight bold | Nhãn bảng thành viên |
 | UITable | `TeamTable` | `[40 153 820 118]` | ColumnName: `{'TT', 'Họ và tên', 'MSSV', 'Nhiệm vụ chính'}`; ColumnWidth: `{36, 308, 88, 382}`; RowName: `{}` (không hiện cột số dòng); FontSize 11; Data: điền giống bảng trong `startupFcn` (sẽ được ghi lại khi chạy) | Bảng 4 thành viên và phân công |
 
-Khối nội dung rộng 820 (x=40) và được canh giữa theo chiều dọc trong vùng tab 900×577 (lề trên/dưới khoảng 153 px), theo `docs/prototype-ui-redesign.html` (`.vb-team`, `.b-table`). Bảng không có cột số dòng, cột `TT` và `MSSV` hẹp, chiều cao bảng vừa khít tiêu đề và 4 dòng dữ liệu. Dữ liệu bảng được gán trong `startupFcn` (xem `app/callbacks/introCallbacks.m`). Tab không còn khung `Thông tin nhóm`.
+Khối nội dung rộng 820 (x=40) và được canh giữa theo chiều dọc trong vùng tab 900×577 (lề trên/dưới khoảng 153 px), theo `docs/prototype-ui-redesign.html` (`.vb-team`, `.b-table`). Bảng không có cột số dòng, cột `TT` và `MSSV` hẹp, chiều cao bảng vừa khít tiêu đề và 4 dòng dữ liệu. Dữ liệu bảng được gán trong `startupFcn` (xem `app/callbacks/introCallbacks.m`). Tab không còn khung `Thông tin nhóm`. App đặt `app.UIFigure.AutoResizeChildren = 'off'` trong `createComponents` để bố cục giữ cố định 900×600 khi cửa sổ đổi kích thước (bảng không bị giãn khung trong khi `ColumnWidth` giữ nguyên).
 
 ## 8. Ghi chú chung
 
