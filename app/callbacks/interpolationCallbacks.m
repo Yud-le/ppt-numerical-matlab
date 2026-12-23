@@ -2,7 +2,7 @@
 % Tệp này để tham khảo/dán, không chạy trực tiếp.
 % Tên thành phần app.* phải khớp đúng bảng trong app/TAB_RECIPES.md.
 
-function InterpBtnRunPushed(app, event)
+function InterpBtnRunButtonPushed(app, event)
     try
         x = parseNumericVector(app.InterpEditX.Value);
         y = parseNumericVector(app.InterpEditY.Value);

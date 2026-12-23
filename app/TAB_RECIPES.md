@@ -43,7 +43,7 @@ Lưu ý: các tệp trong `app/callbacks/` là tệp văn bản để sao chép,
 
 1. Trong **Design View**, chọn thành phần (ví dụ nút `RootBtnRun`).
 2. Mở tab **Callbacks** (hoặc chuột phải → **Callbacks**) → chọn `ButtonPushedFcn` → **Add ButtonPushedFcn callback**. Với `DropDown`, chọn `ValueChangedFcn`; với `ButtonGroup`, chọn `SelectionChangedFcn`.
-3. App Designer tạo hàm tên `<Tên>Pushed(app, event)` (với `ValueChangedFcn` là `<Tên>ValueChanged(app, event)`, với `SelectionChangedFcn` là `<Tên>SelectionChanged(app, event)`). Nếu đã đặt tên thành phần đúng, tên hàm trùng với tên trong tệp callback.
+3. App Designer tạo hàm tên `<Tên>ButtonPushed(app, event)` (với `ValueChangedFcn` là `<Tên>ValueChanged(app, event)`, với `SelectionChangedFcn` là `<Tên>SelectionChanged(app, event)`). Nếu đã đặt tên thành phần đúng, tên hàm trùng với tên trong tệp callback.
 4. Xoá thân hàm mẫu và dán toàn bộ thân hàm tương ứng từ `app/callbacks/*.m`.
 5. Với `StartupFcn`: trong **Code View** → **Callbacks** → `StartupFcn` → **Add StartupFcn callback**, dán thân hàm `startupFcn` từ `introCallbacks.m`.
 
@@ -69,13 +69,13 @@ Tab `Đạo hàm` và tab `Tích phân` dùng nhóm nút chọn nguồn thay cho
 | `RootBtnRun` | `ButtonPushedFcn` | `RootBtnRunPushed` | `rootFindingCallbacks.m` |
 | `RootBtnPlot` | `ButtonPushedFcn` | `RootBtnPlotPushed` | `rootFindingCallbacks.m` |
 | `RootDropMethod` | `ValueChangedFcn` | `RootDropMethodValueChanged` | `rootFindingCallbacks.m` |
-| `InterpBtnRun` | `ButtonPushedFcn` | `InterpBtnRunPushed` | `interpolationCallbacks.m` |
-| `RegBtnRun` | `ButtonPushedFcn` | `RegBtnRunPushed` | `regressionCallbacks.m` |
+| `InterpBtnRun` | `ButtonPushedFcn` | `InterpBtnRunButtonPushed` | `interpolationCallbacks.m` |
+| `RegBtnRun` | `ButtonPushedFcn` | `RegBtnRunButtonPushed` | `regressionCallbacks.m` |
 | `DerSourceGroup` | `SelectionChangedFcn` | `DerSourceGroupSelectionChanged` | `derivativeCallbacks.m` |
 | `DerDropMethod` | `ValueChangedFcn` | `DerDropMethodValueChanged` | `derivativeCallbacks.m` |
-| `DerBtnRun` | `ButtonPushedFcn` | `DerBtnRunPushed` | `derivativeCallbacks.m` |
+| `DerBtnRun` | `ButtonPushedFcn` | `DerBtnRunButtonPushed` | `derivativeCallbacks.m` |
 | `IntSourceGroup` | `SelectionChangedFcn` | `IntSourceGroupSelectionChanged` | `integralCallbacks.m` |
-| `IntBtnRun` | `ButtonPushedFcn` | `IntBtnRunPushed` | `integralCallbacks.m` |
+| `IntBtnRun` | `ButtonPushedFcn` | `IntBtnRunButtonPushed` | `integralCallbacks.m` |
 | App | `StartupFcn` | `startupFcn` | `introCallbacks.m` |
 
 `startupFcn` thêm đường dẫn, điền `TeamTable.Data` nếu `TeamTable` tồn tại, rồi đặt giá trị mặc định cho các DropDown (`RootDropMethod = 'Chia đôi'`, `DerDropMethod = 'Xấp xỉ trung tâm'`, `IntDropMethod = 'Simpson 1/3'`) và `SelectedObject` của hai nhóm nguồn (`DerSourceGroup.SelectedObject = DerRadioData`, `IntSourceGroup.SelectedObject = IntRadioFunc`). Sau đó nó gọi các callback thành phần `RootDropMethodValueChanged`, `DerSourceGroupSelectionChanged`, `DerDropMethodValueChanged`, `IntSourceGroupSelectionChanged` với tham số `[]` để áp dụng trạng thái khóa/mờ (trong đó `DerDropMethodValueChanged` đặt `DerDropOrder = 'O(h²)'` và khóa ô này khi phương pháp là `Xấp xỉ trung tâm`). Các bước này được bọc bằng kiểm tra `isprop` để bỏ qua tab chưa dựng. Kết quả ban đầu: tab Tìm nghiệm khóa ô `g(x)` (phương pháp `Chia đôi`); tab Đạo hàm chọn nguồn `Dữ liệu x,y`, phương pháp `Xấp xỉ trung tâm`, khóa `DerDropOrder` ở `O(h²)`; tab Tích phân chọn nguồn `Hàm số`, phương pháp `Simpson 1/3`.
@@ -112,7 +112,7 @@ Khi `RootDropMethod` = `Chia đôi`, `startupFcn` và `RootDropMethodValueChange
 
 ## 3. Tab `Nội suy` — `Interp*`
 
-Callback: `app/callbacks/interpolationCallbacks.m` (`InterpBtnRunPushed`).
+Callback: `app/callbacks/interpolationCallbacks.m` (`InterpBtnRunButtonPushed`).
 
 | Thành phần (Loại) | Tên chính xác | Position | Thuộc tính chính | Ý nghĩa |
 | --- | --- | --- | --- | --- |
@@ -126,14 +126,14 @@ Callback: `app/callbacks/interpolationCallbacks.m` (`InterpBtnRunPushed`).
 | DropDown | `InterpDropMethod` | `[15 362 180 30]` | Items: `{'Newton', 'Lagrange'}`, Value: `Newton` | Chọn phương pháp nội suy |
 | Label | `InterpLabelXq` | `[15 330 325 20]` | Text: `Giá trị cần nội suy xq:`, FontWeight bold | Nhãn điểm cần nội suy |
 | EditField (text) | `InterpEditXq` | `[15 302 325 28]` | Value: `0.14`, FontName Consolas | Một hoặc nhiều giá trị xq |
-| Button | `InterpBtnRun` | `[15 250 325 34]` | Text: `Tính nội suy và vẽ đồ thị`, ButtonPushedFcn: `InterpBtnRunPushed` | Tính nội suy và vẽ đồ thị |
+| Button | `InterpBtnRun` | `[15 250 325 34]` | Text: `Tính nội suy và vẽ đồ thị`, ButtonPushedFcn: `InterpBtnRunButtonPushed` | Tính nội suy và vẽ đồ thị |
 | Label | `InterpLabelResult` | `[15 220 325 20]` | Text: `Kết quả:`, FontWeight bold | Nhãn khung kết quả |
 | TextArea | `InterpAreaResult` | `[15 20 325 190]` | Editable: off, FontName Consolas, FontSize 10 | Hiển thị đa thức, giá trị nội suy hoặc lỗi |
 | UIAxes | `InterpAxes` | `[15 15 465 510]` *(trong `InterpPanelPlot`)* | XLabel `x`, YLabel `y`, grid on | Vẽ dữ liệu, đa thức nội suy và điểm xq |
 
 ## 4. Tab `Hồi quy` — `Reg*`
 
-Callback: `app/callbacks/regressionCallbacks.m` (`RegBtnRunPushed`).
+Callback: `app/callbacks/regressionCallbacks.m` (`RegBtnRunButtonPushed`).
 
 | Thành phần (Loại) | Tên chính xác | Position | Thuộc tính chính | Ý nghĩa |
 | --- | --- | --- | --- | --- |
@@ -147,21 +147,21 @@ Callback: `app/callbacks/regressionCallbacks.m` (`RegBtnRunPushed`).
 | DropDown | `RegDropMethod` | `[15 362 180 30]` | Items: `{'Tuyến tính', 'Hàm mũ', 'Mũ e'}`, Value: `Tuyến tính` | Chọn phương pháp hồi quy |
 | Label | `RegLabelXq` | `[15 330 325 20]` | Text: `Giá trị cần dự đoán xq:`, FontWeight bold | Nhãn điểm dự đoán |
 | EditField (text) | `RegEditXq` | `[15 302 325 28]` | Value: `5`, FontName Consolas | Một hoặc nhiều giá trị xq cần dự đoán |
-| Button | `RegBtnRun` | `[15 250 325 34]` | Text: `Tính hồi quy và vẽ đồ thị`, ButtonPushedFcn: `RegBtnRunPushed` | Tính hồi quy và vẽ đồ thị |
+| Button | `RegBtnRun` | `[15 250 325 34]` | Text: `Tính hồi quy và vẽ đồ thị`, ButtonPushedFcn: `RegBtnRunButtonPushed` | Tính hồi quy và vẽ đồ thị |
 | Label | `RegLabelResult` | `[15 220 325 20]` | Text: `Kết quả:`, FontWeight bold | Nhãn khung kết quả |
 | TextArea | `RegAreaResult` | `[15 20 325 190]` | Editable: off, FontName Consolas, FontSize 10 | Hiển thị phương trình, R², dự đoán hoặc lỗi |
 | UIAxes | `RegAxes` | `[15 15 465 510]` *(trong `RegPanelPlot`)* | XLabel `x`, YLabel `y`, grid on | Vẽ dữ liệu và đường hồi quy |
 
 ## 5. Tab `Đạo hàm` — `Der*`
 
-Callback: `app/callbacks/derivativeCallbacks.m` (`DerBtnRunPushed`, `DerSourceGroupSelectionChanged`, `DerDropMethodValueChanged`).
+Callback: `app/callbacks/derivativeCallbacks.m` (`DerBtnRunButtonPushed`, `DerSourceGroupSelectionChanged`, `DerDropMethodValueChanged`).
 
 | Thành phần (Loại) | Tên chính xác | Position | Thuộc tính chính | Ý nghĩa |
 | --- | --- | --- | --- | --- |
 | Panel | `DerPanelInput` | `[10 10 360 545]` | Title: `Nhập liệu đạo hàm`, FontSize 12 | Khung nhập liệu |
 | Panel | `DerPanelResult` | `[375 10 495 545]` | Title: `Kết quả`, FontSize 12 | Khung kết quả |
-| Label | `DerLabelSource` | `[15 510 80 20]` | Text: `Nguồn:`, FontWeight bold | Nhãn chọn nguồn |
-| ButtonGroup | `DerSourceGroup` | `[95 502 250 28]` | Title: `''`, BorderType: `none`, BackgroundColor: `[0.94 0.94 0.94]`, SelectionChangedFcn: `DerSourceGroupSelectionChanged` | Nhóm nút chọn nguồn |
+| Label | `DerLabelSource` | `[15 500 80 20]` | Text: `Nguồn:`, FontWeight bold | Nhãn chọn nguồn |
+| ButtonGroup | `DerSourceGroup` | `[95 494 250 28]` | Title: `''`, BorderType: `none`, BackgroundColor: `[0.94 0.94 0.94]`, SelectionChangedFcn: `DerSourceGroupSelectionChanged` | Nhóm nút chọn nguồn |
 | RadioButton | `DerRadioData` | `[5 2 110 24]` *(trong `DerSourceGroup`)* | Text: `Dữ liệu x,y`, Value: `true` (mặc định chọn) | Chọn nguồn dữ liệu x,y |
 | RadioButton | `DerRadioFunc` | `[125 2 100 24]` *(trong `DerSourceGroup`)* | Text: `Hàm số`, Value: `false` | Chọn nguồn hàm số |
 | Label | `DerLabelX` | `[15 472 330 20]` | Text: `Dữ liệu x (tăng dần, không trùng):`, FontWeight bold | Nhãn dữ liệu x |
@@ -178,8 +178,8 @@ Callback: `app/callbacks/derivativeCallbacks.m` (`DerBtnRunPushed`, `DerSourceGr
 | EditField (text) | `DerEditX0` | `[15 138 330 28]` | Value: `0.5`, FontName Consolas | x0; với dữ liệu x,y phải trùng một nút x |
 | Label | `DerLabelMethod` | `[15 104 330 20]` | Text: `Chọn phương pháp đạo hàm:`, FontWeight bold | Nhãn chọn công thức sai phân |
 | DropDown | `DerDropMethod` | `[15 68 170 30]` | Items: `{'Xấp xỉ tiến', 'Xấp xỉ lùi', 'Xấp xỉ trung tâm'}`, Value: `Xấp xỉ trung tâm`, ValueChangedFcn: `DerDropMethodValueChanged` | Chọn công thức tiến/lùi/trung tâm |
-| Button | `DerBtnRun` | `[195 66 150 34]` | Text: `Tính đạo hàm`, ButtonPushedFcn: `DerBtnRunPushed` | Tính đạo hàm |
-| Label | `DerLabelResult` | `[15 510 465 20]` *(trong `DerPanelResult`)* | Text: `Kết quả tính toán:`, FontWeight bold | Nhãn khung kết quả |
+| Button | `DerBtnRun` | `[195 66 150 34]` | Text: `Tính đạo hàm`, ButtonPushedFcn: `DerBtnRunButtonPushed` | Tính đạo hàm |
+| Label | `DerLabelResult` | `[15 508 465 22]` *(trong `DerPanelResult`)* | Text: `Kết quả tính toán:`, FontWeight bold | Nhãn khung kết quả |
 | TextArea | `DerAreaResult` | `[15 15 465 485]` *(trong `DerPanelResult`)* | Editable: off, FontName Consolas, FontSize 11 | Hiển thị kết quả hoặc lỗi |
 
 Tab `Đạo hàm` không có TextArea hướng dẫn và không có UIAxes. Khối nguồn: khi chọn `DerRadioData`, khối dữ liệu (`DerLabelX`, `DerEditX`, `DerLabelY`, `DerEditY`) bật và khối hàm số (`DerLabelFunc`, `DerEditFunc`, `DerLabelH`, `DerEditH`) mờ/khóa; khi chọn `DerRadioFunc` thì ngược lại. `DerSourceGroupSelectionChanged` và `startupFcn` áp dụng trạng thái này; `DerEditX0`, `DerDropMethod`, `DerBtnRun` không bị khóa bởi việc chọn nguồn. `DerDropOrder` bị khóa (`Enable = 'off'`) khi phương pháp là `Xấp xỉ trung tâm` và bật khi phương pháp là `Xấp xỉ tiến` hoặc `Xấp xỉ lùi` (xem quy tắc bên dưới).
@@ -188,14 +188,14 @@ Quy tắc `DerDropOrder`: khi `DerDropMethod` = `Xấp xỉ trung tâm`, `DerDro
 
 ## 6. Tab `Tích phân` — `Int*`
 
-Callback: `app/callbacks/integralCallbacks.m` (`IntBtnRunPushed`, `IntSourceGroupSelectionChanged`).
+Callback: `app/callbacks/integralCallbacks.m` (`IntBtnRunButtonPushed`, `IntSourceGroupSelectionChanged`).
 
 | Thành phần (Loại) | Tên chính xác | Position | Thuộc tính chính | Ý nghĩa |
 | --- | --- | --- | --- | --- |
 | Panel | `IntPanelInput` | `[10 10 360 545]` | Title: `Nhập liệu tích phân`, FontSize 12 | Khung nhập liệu |
 | Panel | `IntPanelResult` | `[375 10 495 545]` | Title: `Kết quả`, FontSize 12 | Khung kết quả |
-| Label | `IntLabelSource` | `[15 510 80 20]` | Text: `Nguồn:`, FontWeight bold | Nhãn chọn nguồn |
-| ButtonGroup | `IntSourceGroup` | `[95 502 250 28]` | Title: `''`, BorderType: `none`, BackgroundColor: `[0.94 0.94 0.94]`, SelectionChangedFcn: `IntSourceGroupSelectionChanged` | Nhóm nút chọn nguồn |
+| Label | `IntLabelSource` | `[15 500 80 20]` | Text: `Nguồn:`, FontWeight bold | Nhãn chọn nguồn |
+| ButtonGroup | `IntSourceGroup` | `[95 494 250 28]` | Title: `''`, BorderType: `none`, BackgroundColor: `[0.94 0.94 0.94]`, SelectionChangedFcn: `IntSourceGroupSelectionChanged` | Nhóm nút chọn nguồn |
 | RadioButton | `IntRadioData` | `[5 2 125 24]` *(trong `IntSourceGroup`)* | Text: `Hình thang (x,y)`, Value: `false` | Chọn nguồn dữ liệu x,y |
 | RadioButton | `IntRadioFunc` | `[140 2 100 24]` *(trong `IntSourceGroup`)* | Text: `Hàm số`, Value: `true` (mặc định chọn) | Chọn nguồn hàm số |
 | Label | `IntLabelX` | `[15 472 330 20]` | Text: `Dữ liệu x (cho Hình thang x,y):`, FontWeight bold | Nhãn dữ liệu x |
@@ -212,8 +212,8 @@ Callback: `app/callbacks/integralCallbacks.m` (`IntBtnRunPushed`, `IntSourceGrou
 | EditField (numeric) | `IntEditB` | `[120 198 90 26]` | Value: `1` | Cận trên b |
 | Label | `IntLabelN` | `[225 226 120 20]` | Text: `Số khoảng chia N:`, FontWeight bold | Nhãn số khoảng chia |
 | EditField (numeric) | `IntEditN` | `[225 198 120 26]` | Value: `10` | N khoảng chia (Simpson 1/3 cần N chẵn, 3/8 cần N chia hết cho 3) |
-| Button | `IntBtnRun` | `[15 150 330 34]` | Text: `Tính tích phân`, ButtonPushedFcn: `IntBtnRunPushed` | Tính tích phân |
-| Label | `IntLabelResult` | `[15 510 465 20]` *(trong `IntPanelResult`)* | Text: `Kết quả tính toán:`, FontWeight bold | Nhãn khung kết quả |
+| Button | `IntBtnRun` | `[15 150 330 34]` | Text: `Tính tích phân`, ButtonPushedFcn: `IntBtnRunButtonPushed` | Tính tích phân |
+| Label | `IntLabelResult` | `[15 502 465 20]` *(trong `IntPanelResult`)* | Text: `Kết quả tính toán:`, FontWeight bold | Nhãn khung kết quả |
 | TextArea | `IntAreaResult` | `[15 15 465 485]` *(trong `IntPanelResult`)* | Editable: off, FontName Consolas, FontSize 11 | Hiển thị kết quả hoặc lỗi |
 
 Tab `Tích phân` không có TextArea hướng dẫn và không có UIAxes. Khối nguồn: khi chọn `IntRadioFunc` (mặc định), khối hàm số (`IntLabelFunc`, `IntEditFunc`, `IntLabelMethod`, `IntDropMethod`, `IntLabelA`, `IntEditA`, `IntLabelB`, `IntEditB`, `IntLabelN`, `IntEditN`) bật và khối dữ liệu (`IntLabelX`, `IntEditX`, `IntLabelY`, `IntEditY`) mờ/khóa; khi chọn `IntRadioData` thì ngược lại. `IntSourceGroupSelectionChanged` và `startupFcn` áp dụng trạng thái này; `IntBtnRun` luôn bật.

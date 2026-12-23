@@ -37,7 +37,7 @@ function IntSourceGroupSelectionChanged(app, event)
     app.IntEditN.Editable = funcState;
 end
 
-function IntBtnRunPushed(app, event)
+function IntBtnRunButtonPushed(app, event)
     try
         if app.IntSourceGroup.SelectedObject == app.IntRadioData
             x = parseNumericVector(app.IntEditX.Value);

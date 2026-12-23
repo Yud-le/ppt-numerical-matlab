@@ -38,7 +38,7 @@ function DerDropMethodValueChanged(app, event)
     end
 end
 
-function DerBtnRunPushed(app, event)
+function DerBtnRunButtonPushed(app, event)
     try
         x0 = parseNumericScalar(app.DerEditX0.Value, 'x0');
         methodLabel = app.DerDropMethod.Value;
