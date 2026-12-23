@@ -6,7 +6,7 @@
 
 Mở tệp `.mlapp` trong `app/` bằng MATLAB R2025a hoặc phiên bản mới hơn. Nhấn Run.
 
-Ứng dụng được xây dựng và kiểm thử trên MATLAB R2026a.
+Ứng dụng được xây dựng trên MATLAB App Designer và kiểm thử đạt trên MATLAB R2025a Update 1.
 
 ## Chạy kiểm thử
 
@@ -23,7 +23,7 @@ Script chạy một assert cho mỗi phương pháp.
 
 | Đường dẫn      | Nội dung                                                                        |
 | -------------- | ------------------------------------------------------------------------------- |
-| `src/`         | Một hàm MATLAB cho mỗi phương pháp, được nhóm theo tab.                         |
+| `reference/`   | Một hàm MATLAB cho mỗi phương pháp, kèm ba hàm phân tích đầu vào và `formatPolynomial`. |
 | `app/`         | Hướng dẫn bố trí tab, mã callback và tệp `.mlapp`.                              |
 | `tests/`       | `run_tests.m`, với một assert cho mỗi phương pháp.                              |
 | `report/`      | Bản nháp Word cho báo cáo.                                                      |
