@@ -54,7 +54,7 @@ Tab `Đạo hàm` và tab `Tích phân` dùng nhóm nút chọn nguồn thay cho
 1. Kéo một **Button Group** vào panel, đổi tên (`DerSourceGroup` hoặc `IntSourceGroup`), đặt `Title` = `''`, `BorderType` = `none`, `BackgroundColor` = `[0.94 0.94 0.94]` (trùng nền panel) và `Position` theo bảng.
 2. Kéo hai **Radio Button** vào bên trong Button Group, đổi tên (`DerRadioData`/`DerRadioFunc` hoặc `IntRadioData`/`IntRadioFunc`), đặt `Text` theo bảng. Vị trí RadioButton tính theo gốc của Button Group.
 3. Chọn Button Group, mở **Callbacks** → `SelectionChangedFcn` → thêm callback và dán hàm `...SourceGroupSelectionChanged` tương ứng từ `app/callbacks/`.
-4. `startupFcn` đặt `SelectedObject` ban đầu rồi gọi `...SourceGroupSelectionChanged` với `[]` để áp dụng trạng thái khóa/mờ của hai khối nguồn.
+4. `startupFcn` đặt `SelectedObject` ban đầu rồi gọi `...SourceGroupSelectionChanged` với `[]` (trong `try/catch`) để áp dụng trạng thái khóa/mờ của hai khối nguồn.
 
 ### Quy tắc khóa/mờ ô nhập (Enable/Editable)
 
@@ -78,7 +78,7 @@ Tab `Đạo hàm` và tab `Tích phân` dùng nhóm nút chọn nguồn thay cho
 | `IntBtnRun` | `ButtonPushedFcn` | `IntBtnRunButtonPushed` | `integralCallbacks.m` |
 | App | `StartupFcn` | `startupFcn` | `introCallbacks.m` |
 
-`startupFcn` thêm đường dẫn, điền `TeamTable.Data` nếu `TeamTable` tồn tại, rồi đặt giá trị mặc định cho các DropDown (`RootDropMethod = 'Chia đôi'`, `DerDropMethod = 'Xấp xỉ trung tâm'`, `IntDropMethod = 'Simpson 1/3'`) và `SelectedObject` của hai nhóm nguồn (`DerSourceGroup.SelectedObject = DerRadioData`, `IntSourceGroup.SelectedObject = IntRadioFunc`). Sau đó nó gọi các callback thành phần `RootDropMethodValueChanged`, `DerSourceGroupSelectionChanged`, `DerDropMethodValueChanged`, `IntSourceGroupSelectionChanged` với tham số `[]` để áp dụng trạng thái khóa/mờ (trong đó `DerDropMethodValueChanged` đặt `DerDropOrder = 'O(h²)'` và khóa ô này khi phương pháp là `Xấp xỉ trung tâm`). Các bước này được bọc bằng kiểm tra `isprop` để bỏ qua tab chưa dựng. Kết quả ban đầu: tab Tìm nghiệm khóa ô `g(x)` (phương pháp `Chia đôi`); tab Đạo hàm chọn nguồn `Dữ liệu x,y`, phương pháp `Xấp xỉ trung tâm`, khóa `DerDropOrder` ở `O(h²)`; tab Tích phân chọn nguồn `Hàm số`, phương pháp `Simpson 1/3`.
+`startupFcn` thêm đường dẫn, điền `TeamTable.Data` nếu `TeamTable` tồn tại, rồi đặt giá trị mặc định cho các DropDown (`RootDropMethod = 'Chia đôi'`, `DerDropMethod = 'Xấp xỉ trung tâm'`, `IntDropMethod = 'Simpson 1/3'`) và `SelectedObject` của hai nhóm nguồn (`DerSourceGroup.SelectedObject = DerRadioData`, `IntSourceGroup.SelectedObject = IntRadioFunc`). Sau đó nó gọi các callback thành phần `RootDropMethodValueChanged`, `DerSourceGroupSelectionChanged`, `DerDropMethodValueChanged`, `IntSourceGroupSelectionChanged` với tham số `[]` để áp dụng trạng thái khóa/mờ (trong đó `DerDropMethodValueChanged` đặt `DerDropOrder = 'O(h²)'` và khóa ô này khi phương pháp là `Xấp xỉ trung tâm`). Các bước này được bọc bằng kiểm tra `isprop` để bỏ qua tab chưa dựng, và mỗi lần gọi callback thành phần nằm trong `try/catch` riêng để một tab thiếu hoặc lỗi không chặn các tab sau. Kết quả ban đầu: tab Tìm nghiệm khóa cả ô `g(x)` lẫn `x0` (phương pháp `Chia đôi`); tab Đạo hàm chọn nguồn `Dữ liệu x,y`, phương pháp `Xấp xỉ trung tâm`, khóa `DerDropOrder` ở `O(h²)`; tab Tích phân chọn nguồn `Hàm số`, phương pháp `Simpson 1/3`.
 
 ## 2. Tab `Tìm nghiệm` — `Root*`
 
@@ -90,8 +90,8 @@ Callback: `app/callbacks/rootFindingCallbacks.m` (`RootBtnRunPushed`, `RootBtnPl
 | Panel | `RootPanelPlot` | `[375 10 495 545]` | Title: `Đồ thị hàm số`, FontSize 12 | Khung đồ thị bên phải |
 | Label | `RootLabelFunc` | `[15 510 325 20]` | Text: `Phương trình f(x) = 0:`, FontWeight bold | Nhãn ô nhập f(x) |
 | EditField (text) | `RootEditFunc` | `[15 482 325 28]` | Value: `x^3 - x - 1`, FontName Consolas | Biểu thức f(x) — dùng cho cả Chia đôi, Newton và Lặp |
-| Label | `RootLabelG` | `[15 450 325 20]` | Text: `Hàm lặp g(x) (cho phương pháp Lặp):`, FontWeight bold; mờ khi phương pháp `Chia đôi` | Nhãn ô nhập g(x) |
-| EditField (text) | `RootEditG` | `[15 422 325 28]` | Value: `(x + 1)^(1/3)`, FontName Consolas; `Enable`/`Editable` = `off` khi phương pháp `Chia đôi` (do `startupFcn` đặt) | Hàm lặp g(x) cho phương pháp Lặp |
+| Label | `RootLabelG` | `[15 450 325 20]` | Text: `Hàm lặp g(x) (cho phương pháp Lặp):`, FontWeight bold; chỉ bật khi phương pháp `Lặp` | Nhãn ô nhập g(x) |
+| EditField (text) | `RootEditG` | `[15 422 325 28]` | Value: `(x + 1)^(1/3)`, FontName Consolas; `Enable`/`Editable` = `on` chỉ khi phương pháp `Lặp` | Hàm lặp g(x) cho phương pháp Lặp |
 | Label | `RootLabelA` | `[15 390 90 20]` | Text: `Cận dưới a:` | Nhãn cận dưới |
 | EditField (numeric) | `RootEditA` | `[15 362 90 26]` | Value: `1` | Cận dưới a của khoảng |
 | Label | `RootLabelB` | `[120 390 90 20]` | Text: `Cận trên b:` | Nhãn cận trên |
@@ -99,7 +99,7 @@ Callback: `app/callbacks/rootFindingCallbacks.m` (`RootBtnRunPushed`, `RootBtnPl
 | Label | `RootLabelTol` | `[225 390 115 20]` | Text: `Sai số:` | Nhãn sai số |
 | EditField (numeric) | `RootEditTol` | `[225 362 115 26]` | Value: `1e-6` | Sai số cho phép tol |
 | Label | `RootLabelX0` | `[15 330 325 20]` | Text: `Điểm bắt đầu x0 (bỏ trống = trung điểm [a,b]):`, FontWeight bold | Nhãn điểm bắt đầu |
-| EditField (text) | `RootEditX0` | `[15 302 130 28]` | Value: `''` | x0 chỉ dùng cho Newton tiếp tuyến; bỏ trống thì lấy trung điểm [a,b]. Phương pháp Lặp bỏ qua ô này (`rootFixedPoint` tự chọn x0). |
+| EditField (text) | `RootEditX0` | `[15 302 130 28]` | Value: `''` | x0 chỉ dùng cho Newton tiếp tuyến (chỉ bật khi chọn phương pháp này); bỏ trống thì lấy trung điểm [a,b]. Phương pháp Lặp và Chia đôi khóa và bỏ qua ô này. |
 | Label | `RootLabelMethod` | `[15 270 220 20]` | Text: `Phương pháp tìm nghiệm:`, FontWeight bold | Nhãn chọn phương pháp |
 | DropDown | `RootDropMethod` | `[15 242 180 30]` | Items: `{'Chia đôi', 'Lặp', 'Newton tiếp tuyến'}`, Value: `Chia đôi`, ValueChangedFcn: `RootDropMethodValueChanged` | Chọn phương pháp tìm nghiệm |
 | Button | `RootBtnRun` | `[15 190 150 34]` | Text: `Tìm nghiệm`, ButtonPushedFcn: `RootBtnRunPushed` | Tính nghiệm và vẽ đồ thị |
@@ -108,7 +108,7 @@ Callback: `app/callbacks/rootFindingCallbacks.m` (`RootBtnRunPushed`, `RootBtnPl
 | TextArea | `RootAreaResult` | `[15 20 325 130]` | Editable: off, FontName Consolas, FontSize 10 | Hiển thị kết quả hoặc lỗi |
 | UIAxes | `RootAxes` | `[15 15 465 510]` *(trong `RootPanelPlot`)* | XLabel `x`, YLabel `f(x)`, grid on | Vẽ đồ thị f(x), g(x)-x, đường y=0 và nghiệm |
 
-Khi `RootDropMethod` = `Chia đôi`, `startupFcn` và `RootDropMethodValueChanged` đặt `RootLabelG.Enable = 'off'`, `RootEditG.Enable = 'off'`, `RootEditG.Editable = 'off'`. Với `Lặp` và `Newton tiếp tuyến`, các thuộc tính này trở về `'on'`.
+`startupFcn` và `RootDropMethodValueChanged` áp dụng ma trận khóa theo phương pháp: `Chia đôi` khóa cả `g(x)` lẫn `x0` (`RootLabelG`, `RootEditG`, `RootLabelX0`, `RootEditX0` đều `'off'`); `Lặp` chỉ bật `g(x)` (`RootLabelG`/`RootEditG` `Enable = 'on'`, `RootEditG.Editable = 'on'`) và khóa `x0`; `Newton tiếp tuyến` chỉ bật `x0` (`RootLabelX0`/`RootEditX0` `Enable = 'on'`, `RootEditX0.Editable = 'on'`) và khóa `g(x)`.
 
 ## 3. Tab `Nội suy` — `Interp*`
 
@@ -240,5 +240,5 @@ Khối nội dung rộng 820 (x=40) và được canh giữa theo chiều dọc 
 - Tab `Đạo hàm` và `Tích phân` không có đồ thị và không có TextArea hướng dẫn; kết quả chỉ hiển thị trong `DerAreaResult` / `IntAreaResult`.
 - `DerDropOrder` chỉ chọn được khi phương pháp là `Xấp xỉ tiến` hoặc `Xấp xỉ lùi`; với `Xấp xỉ trung tâm`, ô bị khóa ở `O(h²)`. Các hàm `differentiateFunction` và `differentiateData` nhận tham số `order` tùy chọn (`'O(h)'` hoặc `'O(h²)'`; `differentiateFunction` mặc định `'O(h²)'`, `differentiateData` mặc định `'O(h)'`), xấp xỉ trung tâm luôn là O(h²), và báo lỗi nếu `order` không phải một trong hai giá trị này.
 - Các kiểm thử cho tham số `order` của `differentiateFunction` và `differentiateData` nằm trong `tests/run_tests.m`.
-- `startupFcn` thêm đường dẫn, điền `TeamTable.Data` nếu `TeamTable` tồn tại, đặt giá trị mặc định cho các DropDown và `SelectedObject` của hai nhóm nguồn, rồi gọi các callback thành phần với `[]` để áp dụng trạng thái khóa/mờ; các bước này dùng kiểm tra `isprop` để bỏ qua tab chưa dựng.
+- `startupFcn` thêm đường dẫn, điền `TeamTable.Data` nếu `TeamTable` tồn tại, đặt giá trị mặc định cho các DropDown và `SelectedObject` của hai nhóm nguồn, rồi gọi các callback thành phần với `[]` để áp dụng trạng thái khóa/mờ; các bước này dùng kiểm tra `isprop` để bỏ qua tab chưa dựng và mỗi lần gọi callback thành phần được bọc trong `try/catch` riêng.
 - Nếu đổi tên thành phần, phải sửa cả bảng trong tài liệu này, mã trong `app/callbacks/` và tên callback trong App Designer cho khớp.

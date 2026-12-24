@@ -3,38 +3,48 @@
 % Tên thành phần app.* phải khớp đúng bảng trong app/TAB_RECIPES.md.
 
 function IntSourceGroupSelectionChanged(app, event)
-    isData = app.IntSourceGroup.SelectedObject == app.IntRadioData;
-    isFunc = app.IntSourceGroup.SelectedObject == app.IntRadioFunc;
-    if ~isData && ~isFunc
-        error('UngDung:InvalidSource', 'Nguồn dữ liệu không hợp lệ.');
+    try
+        selected = app.IntSourceGroup.SelectedObject;
+        if isempty(selected)
+            return;
+        end
+        isData = selected == app.IntRadioData;
+        isFunc = selected == app.IntRadioFunc;
+        if ~isData && ~isFunc
+            error('UngDung:InvalidSource', 'Nguồn dữ liệu không hợp lệ.');
+        end
+        if isData
+            dataState = 'on';
+            funcState = 'off';
+        else
+            dataState = 'off';
+            funcState = 'on';
+        end
+        app.IntLabelX.Enable = dataState;
+        app.IntEditX.Enable = dataState;
+        app.IntEditX.Editable = dataState;
+        app.IntLabelY.Enable = dataState;
+        app.IntEditY.Enable = dataState;
+        app.IntEditY.Editable = dataState;
+        app.IntLabelFunc.Enable = funcState;
+        app.IntEditFunc.Enable = funcState;
+        app.IntEditFunc.Editable = funcState;
+        app.IntLabelMethod.Enable = funcState;
+        app.IntDropMethod.Enable = funcState;
+        app.IntLabelA.Enable = funcState;
+        app.IntEditA.Enable = funcState;
+        app.IntEditA.Editable = funcState;
+        app.IntLabelB.Enable = funcState;
+        app.IntEditB.Enable = funcState;
+        app.IntEditB.Editable = funcState;
+        app.IntLabelN.Enable = funcState;
+        app.IntEditN.Enable = funcState;
+        app.IntEditN.Editable = funcState;
+    catch err
+        if isprop(app, 'IntAreaResult')
+            app.IntAreaResult.Value = {['LỖI: ' err.message]};
+        end
     end
-    if isData
-        dataState = 'on';
-        funcState = 'off';
-    else
-        dataState = 'off';
-        funcState = 'on';
-    end
-    app.IntLabelX.Enable = dataState;
-    app.IntEditX.Enable = dataState;
-    app.IntEditX.Editable = dataState;
-    app.IntLabelY.Enable = dataState;
-    app.IntEditY.Enable = dataState;
-    app.IntEditY.Editable = dataState;
-    app.IntLabelFunc.Enable = funcState;
-    app.IntEditFunc.Enable = funcState;
-    app.IntEditFunc.Editable = funcState;
-    app.IntLabelMethod.Enable = funcState;
-    app.IntDropMethod.Enable = funcState;
-    app.IntLabelA.Enable = funcState;
-    app.IntEditA.Enable = funcState;
-    app.IntEditA.Editable = funcState;
-    app.IntLabelB.Enable = funcState;
-    app.IntEditB.Enable = funcState;
-    app.IntEditB.Editable = funcState;
-    app.IntLabelN.Enable = funcState;
-    app.IntEditN.Enable = funcState;
-    app.IntEditN.Editable = funcState;
 end
 
 function IntBtnRunButtonPushed(app, event)

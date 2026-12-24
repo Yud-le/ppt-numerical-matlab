@@ -21,11 +21,15 @@ function startupFcn(app)
             '4', 'Đặng Hữu Trung Kiên', '24207055', 'Tab Tích phân'};
     end
 
-    % Trạng thái ban đầu tab Tìm nghiệm: Chia đôi khóa ô g(x).
+    % Trạng thái ban đầu tab Tìm nghiệm: Chia đôi khóa ô g(x) và x0.
     if isprop(app, 'RootDropMethod') && isprop(app, 'RootLabelG') && ...
-            isprop(app, 'RootEditG')
+            isprop(app, 'RootEditG') && isprop(app, 'RootLabelX0') && ...
+            isprop(app, 'RootEditX0')
         app.RootDropMethod.Value = 'Chia đôi';
-        app.RootDropMethodValueChanged([]);
+        try
+            app.RootDropMethodValueChanged([]);
+        catch
+        end
     end
 
     % Trạng thái ban đầu tab Đạo hàm: nguồn Dữ liệu x,y.
@@ -36,13 +40,19 @@ function startupFcn(app)
             isprop(app, 'DerEditFunc') && isprop(app, 'DerLabelH') && ...
             isprop(app, 'DerEditH')
         app.DerSourceGroup.SelectedObject = app.DerRadioData;
-        app.DerSourceGroupSelectionChanged([]);
+        try
+            app.DerSourceGroupSelectionChanged([]);
+        catch
+        end
     end
 
     % Trạng thái ban đầu tab Đạo hàm: phương pháp trung tâm, O(h²) khóa.
     if isprop(app, 'DerDropMethod') && isprop(app, 'DerDropOrder')
         app.DerDropMethod.Value = 'Xấp xỉ trung tâm';
-        app.DerDropMethodValueChanged([]);
+        try
+            app.DerDropMethodValueChanged([]);
+        catch
+        end
     end
 
     % Trạng thái ban đầu tab Tích phân: nguồn Hàm số, phương pháp Simpson 1/3.
@@ -57,6 +67,9 @@ function startupFcn(app)
             isprop(app, 'IntEditN')
         app.IntSourceGroup.SelectedObject = app.IntRadioFunc;
         app.IntDropMethod.Value = 'Simpson 1/3';
-        app.IntSourceGroupSelectionChanged([]);
+        try
+            app.IntSourceGroupSelectionChanged([]);
+        catch
+        end
     end
 end

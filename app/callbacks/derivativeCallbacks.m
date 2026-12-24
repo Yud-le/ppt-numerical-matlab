@@ -3,38 +3,54 @@
 % Tên thành phần app.* phải khớp đúng bảng trong app/TAB_RECIPES.md.
 
 function DerSourceGroupSelectionChanged(app, event)
-    isData = app.DerSourceGroup.SelectedObject == app.DerRadioData;
-    isFunc = app.DerSourceGroup.SelectedObject == app.DerRadioFunc;
-    if ~isData && ~isFunc
-        error('UngDung:InvalidSource', 'Nguồn dữ liệu không hợp lệ.');
+    try
+        selected = app.DerSourceGroup.SelectedObject;
+        if isempty(selected)
+            return;
+        end
+        isData = selected == app.DerRadioData;
+        isFunc = selected == app.DerRadioFunc;
+        if ~isData && ~isFunc
+            error('UngDung:InvalidSource', 'Nguồn dữ liệu không hợp lệ.');
+        end
+        if isData
+            dataState = 'on';
+            funcState = 'off';
+        else
+            dataState = 'off';
+            funcState = 'on';
+        end
+        app.DerLabelX.Enable = dataState;
+        app.DerEditX.Enable = dataState;
+        app.DerEditX.Editable = dataState;
+        app.DerLabelY.Enable = dataState;
+        app.DerEditY.Enable = dataState;
+        app.DerEditY.Editable = dataState;
+        app.DerLabelFunc.Enable = funcState;
+        app.DerEditFunc.Enable = funcState;
+        app.DerEditFunc.Editable = funcState;
+        app.DerLabelH.Enable = funcState;
+        app.DerEditH.Enable = funcState;
+        app.DerEditH.Editable = funcState;
+    catch err
+        if isprop(app, 'DerAreaResult')
+            app.DerAreaResult.Value = {['LỖI: ' err.message]};
+        end
     end
-    if isData
-        dataState = 'on';
-        funcState = 'off';
-    else
-        dataState = 'off';
-        funcState = 'on';
-    end
-    app.DerLabelX.Enable = dataState;
-    app.DerEditX.Enable = dataState;
-    app.DerEditX.Editable = dataState;
-    app.DerLabelY.Enable = dataState;
-    app.DerEditY.Enable = dataState;
-    app.DerEditY.Editable = dataState;
-    app.DerLabelFunc.Enable = funcState;
-    app.DerEditFunc.Enable = funcState;
-    app.DerEditFunc.Editable = funcState;
-    app.DerLabelH.Enable = funcState;
-    app.DerEditH.Enable = funcState;
-    app.DerEditH.Editable = funcState;
 end
 
 function DerDropMethodValueChanged(app, event)
-    if strcmp(app.DerDropMethod.Value, 'Xấp xỉ trung tâm')
-        app.DerDropOrder.Value = 'O(h²)';
-        app.DerDropOrder.Enable = 'off';
-    else
-        app.DerDropOrder.Enable = 'on';
+    try
+        if strcmp(app.DerDropMethod.Value, 'Xấp xỉ trung tâm')
+            app.DerDropOrder.Value = 'O(h²)';
+            app.DerDropOrder.Enable = 'off';
+        else
+            app.DerDropOrder.Enable = 'on';
+        end
+    catch err
+        if isprop(app, 'DerAreaResult')
+            app.DerAreaResult.Value = {['LỖI: ' err.message]};
+        end
     end
 end
 

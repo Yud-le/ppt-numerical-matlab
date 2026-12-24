@@ -8,13 +8,13 @@ if isempty(x) || isempty(y)
     error('InterpolateLagrange:EmptyInput', ...
         'x và y không được rỗng.');
 end
-if numel(unique(x)) ~= numel(x)
-    error('InterpolateLagrange:DuplicateNodes', ...
-        'Các nút x không được trùng nhau.');
-end
 x = double(x(:).');
 y = double(y(:).');
 xq = double(xq);
+if any(isnan(x)) || numel(unique(x)) ~= numel(x)
+    error('InterpolateLagrange:DuplicateNodes', ...
+        'Các nút x không được trùng nhau hoặc chứa NaN.');
+end
 n = numel(x);
 
 value = zeros(size(xq));

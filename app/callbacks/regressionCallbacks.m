@@ -74,8 +74,11 @@ function RegBtnRunButtonPushed(app, event)
             lines{end + 1} = sprintf('  x = %.10g  ->  y = %.10g', xq(k), prediction(k));
         end
     catch err
-        cla(app.RegAxes);
         app.RegAreaResult.Value = {['LỖI: ' err.message]};
+        try
+            cla(app.RegAxes);
+        catch
+        end
         return;
     end
 
@@ -107,8 +110,11 @@ function RegBtnRunButtonPushed(app, event)
         title(ax, ['Hồi quy ' method]);
         legend(ax, {'Dữ liệu thực', 'Đường hồi quy'}, 'Location', 'best');
     catch plotErr
-        cla(app.RegAxes);
         lines{end + 1} = ['CẢNH BÁO: Không vẽ được đồ thị: ' plotErr.message];
         app.RegAreaResult.Value = lines;
+        try
+            cla(app.RegAxes);
+        catch
+        end
     end
 end

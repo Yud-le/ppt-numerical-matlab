@@ -70,8 +70,11 @@ function RootBtnRunPushed(app, event)
             sprintf('Số lần lặp: %d', iterations), ...
             ['Trạng thái: ' status]};
     catch err
-        cla(app.RootAxes);
         app.RootAreaResult.Value = {['LỖI: ' err.message]};
+        try
+            cla(app.RootAxes);
+        catch
+        end
         return;
     end
 
@@ -91,11 +94,21 @@ function RootBtnRunPushed(app, event)
         end
         x = linspace(lo, hi, 400);
         y = fun(x);
-        if ~isnumeric(y) || ~isreal(y) || numel(y) ~= numel(x) || any(~isfinite(y(:)))
+        if ~isnumeric(y) || ~isreal(y) || numel(y) ~= numel(x)
             error('UngDung:InvalidPlotValue', ...
-                'Hàm số không cho giá trị thực hữu hạn trên miền vẽ đồ thị.');
+                'Hàm số không cho giá trị thực trên miền vẽ đồ thị.');
         end
         y = double(y(:).');
+        bad = ~isfinite(y);
+        if all(bad)
+            error('UngDung:InvalidPlotValue', ...
+                'Hàm không cho giá trị hữu hạn nào trên đoạn [a, b].');
+        end
+        if any(bad)
+            y(bad) = NaN;
+            lines = [{sprintf('Lưu ý: %d điểm không hữu hạn bị bỏ qua khi vẽ.', sum(bad))}, lines];
+            app.RootAreaResult.Value = lines;
+        end
         ax = app.RootAxes;
         cla(ax);
         plot(ax, x, y, 'LineWidth', 1.6, 'Color', [0 0.447 0.741]);
@@ -115,9 +128,12 @@ function RootBtnRunPushed(app, event)
         xlabel(ax, 'x');
         ylabel(ax, curveLabel);
     catch plotErr
-        cla(app.RootAxes);
         lines{end + 1} = ['CẢNH BÁO: Không vẽ được đồ thị: ' plotErr.message];
         app.RootAreaResult.Value = lines;
+        try
+            cla(app.RootAxes);
+        catch
+        end
     end
 end
 
@@ -147,11 +163,21 @@ function RootBtnPlotPushed(app, event)
         hi = b;
         x = linspace(lo, hi, 400);
         y = fun(x);
-        if ~isnumeric(y) || ~isreal(y) || numel(y) ~= numel(x) || any(~isfinite(y(:)))
+        if ~isnumeric(y) || ~isreal(y) || numel(y) ~= numel(x)
             error('UngDung:InvalidPlotValue', ...
-                'Hàm số không cho giá trị thực hữu hạn trên miền vẽ đồ thị.');
+                'Hàm số không cho giá trị thực trên miền vẽ đồ thị.');
         end
         y = double(y(:).');
+        bad = ~isfinite(y);
+        if all(bad)
+            error('UngDung:InvalidPlotValue', ...
+                'Hàm không cho giá trị hữu hạn nào trên đoạn [a, b].');
+        end
+        notice = {};
+        if any(bad)
+            y(bad) = NaN;
+            notice = {sprintf('Lưu ý: %d điểm không hữu hạn bị bỏ qua khi vẽ.', sum(bad))};
+        end
         ax = app.RootAxes;
         cla(ax);
         plot(ax, x, y, 'LineWidth', 1.6, 'Color', [0 0.447 0.741]);
@@ -164,21 +190,33 @@ function RootBtnPlotPushed(app, event)
         xlabel(ax, 'x');
         ylabel(ax, curveLabel);
         title(ax, ['Đồ thị ' curveLabel]);
-        app.RootAreaResult.Value = {['Đã vẽ đồ thị ' curveLabel ' trên [a, b].']};
+        app.RootAreaResult.Value = ...
+            [notice, {['Đã vẽ đồ thị ' curveLabel ' trên [a, b].']}];
     catch err
-        cla(app.RootAxes);
         app.RootAreaResult.Value = {['LỖI: ' err.message]};
+        try
+            cla(app.RootAxes);
+        catch
+        end
     end
 end
 
 function RootDropMethodValueChanged(app, event)
-    if strcmp(app.RootDropMethod.Value, 'Chia đôi')
-        app.RootLabelG.Enable = 'off';
-        app.RootEditG.Enable = 'off';
-        app.RootEditG.Editable = 'off';
+    method = app.RootDropMethod.Value;
+    if strcmp(method, 'Lặp')
+        gState = 'on';
+        x0State = 'off';
+    elseif strcmp(method, 'Newton tiếp tuyến')
+        gState = 'off';
+        x0State = 'on';
     else
-        app.RootLabelG.Enable = 'on';
-        app.RootEditG.Enable = 'on';
-        app.RootEditG.Editable = 'on';
+        gState = 'off';
+        x0State = 'off';
     end
+    app.RootLabelG.Enable = gState;
+    app.RootEditG.Enable = gState;
+    app.RootEditG.Editable = gState;
+    app.RootLabelX0.Enable = x0State;
+    app.RootEditX0.Enable = x0State;
+    app.RootEditX0.Editable = x0State;
 end

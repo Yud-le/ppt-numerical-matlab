@@ -40,4 +40,4 @@ Các tệp trong thư mục con ghi kèm đường dẫn thư mục con; các t�
 - Các kiểm thử trong `tests/run_tests.m` bao gồm kiểm thử tham số `order` của `differentiateFunction` và `differentiateData`.
 - Các hàm phương pháp báo lỗi bằng `error(mã_lỗi, thông_điệp)`; giao diện bắt lỗi bằng `try/catch` và hiển thị `err.message`.
 
-Lưu ý: một số hàm có kiểm tra đầu vào cơ bản (ví dụ `differentiateData`, `differentiateFunction`, các hàm hồi quy và tích phân), nhưng callback vẫn kiểm tra dữ liệu người dùng; gọi trực tiếp cần dữ liệu hợp lệ.
+Lưu ý: hầu hết các hàm phương pháp kiểm tra đầu vào cơ bản (tìm nghiệm, nội suy, hồi quy, đạo hàm, tích phân): sai số phải là số dương hữu hạn, dữ liệu x và y phải cùng số phần tử, các nút x phải đôi một khác nhau, x không được hằng số trong hồi quy, bước h phải khác 0, và kết quả không hữu hạn sẽ báo lỗi. Callback vẫn kiểm tra dữ liệu người dùng; gọi trực tiếp cần dữ liệu hợp lệ.

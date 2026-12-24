@@ -37,8 +37,11 @@ function InterpBtnRunButtonPushed(app, event)
             lines{end + 1} = sprintf('  x = %.10g  ->  P(x) = %.10g', xq(k), values(k));
         end
     catch err
-        cla(app.InterpAxes);
         app.InterpAreaResult.Value = {['LỖI: ' err.message]};
+        try
+            cla(app.InterpAxes);
+        catch
+        end
         return;
     end
 
@@ -70,8 +73,11 @@ function InterpBtnRunButtonPushed(app, event)
         legend(ax, {'Dữ liệu thực', 'Đa thức nội suy', 'Giá trị cần nội suy'}, ...
             'Location', 'best');
     catch plotErr
-        cla(app.InterpAxes);
         lines{end + 1} = ['CẢNH BÁO: Không vẽ được đồ thị: ' plotErr.message];
         app.InterpAreaResult.Value = lines;
+        try
+            cla(app.InterpAxes);
+        catch
+        end
     end
 end

@@ -8,13 +8,13 @@ if isempty(x) || isempty(y)
     error('InterpolateNewton:EmptyInput', ...
         'x và y không được rỗng.');
 end
-if numel(unique(x)) ~= numel(x)
-    error('InterpolateNewton:DuplicateNodes', ...
-        'Các nút x không được trùng nhau.');
-end
 x = double(x(:).');
 y = double(y(:).');
 xq = double(xq);
+if any(isnan(x)) || numel(unique(x)) ~= numel(x)
+    error('InterpolateNewton:DuplicateNodes', ...
+        'Các nút x không được trùng nhau hoặc chứa NaN.');
+end
 n = numel(x);
 d = y;
 for i = 1:n
