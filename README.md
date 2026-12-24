@@ -1,6 +1,6 @@
-# Ứng dụng MATLAB Phương pháp số
+# Ứng dụng MATLAB Thực hành Phương pháp tính
 
-Ứng dụng MATLAB App Designer cho đồ án môn Phương pháp số. Ứng dụng có sáu tab: Tìm nghiệm, Nội suy, Hồi quy, Đạo hàm, Tích phân và tab Giới thiệu nhóm.
+Ứng dụng MATLAB App Designer cho đồ án môn Thực hành Phương pháp tính. Ứng dụng có sáu tab: Tìm nghiệm, Nội suy, Hồi quy, Đạo hàm, Tích phân và tab Giới thiệu nhóm.
 
 ## Mở ứng dụng
 
