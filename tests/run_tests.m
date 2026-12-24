@@ -58,6 +58,7 @@ assertTrue(~converged, 'Phải báo chưa hội tụ khi hết giới hạn lặ
 assertTrue(iterations == 2, 'Số lần lặp phải bằng maxIter.');
 assertError(@() rootBisection(@(x) x.^2 + 1, -1, 1, 1e-6, 50), ...
     'RootBisection:NoSignChange');
+assertError(@() rootBisection(f, 1, 2, 0, 50), 'RootBisection:InvalidTol');
 end
 
 function checkRootFixedPoint()
@@ -68,6 +69,9 @@ assertTrue(converged, 'Phải hội tụ.');
 assertClose(root, 0.7390851332151607, 1e-7, 'Nghiệm lặp đơn');
 assertTrue(iterations > 0, 'Số lần lặp phải > 0.');
 assertTrue(abs(f(root)) < 1e-7, '|f(root)| phải < 1e-7.');
+assertError(@() rootFixedPoint(f, g, 0, 1, 0), 'RootFixedPoint:InvalidTol');
+assertError(@() rootFixedPoint(@(x) cos(x) - x, @(x) x.^2/2 + 1, 0, 1, 1e-6), ...
+    'RootFixedPoint:Diverged');
 end
 
 function checkRootNewton()
@@ -93,6 +97,10 @@ assertClose(polyval(res.polyCoeffs, xq), res.value, 1e-9, 'polyval khớp result
 lin = interpolateNewton([0 1 2], [1 3 5], 1.5);
 assertClose(lin.value, 4, 1e-12, 'Dữ liệu tuyến tính');
 assertTrue(strcmp(lin.polyText, '2*x + 1'), 'polyText phải là 2*x + 1.');
+assertError(@() interpolateNewton([0 1 1], [1 2 3], 0.5), ...
+    'InterpolateNewton:DuplicateNodes');
+assertError(@() interpolateNewton([0 1], [1 2 3], 0.5), ...
+    'InterpolateNewton:SizeMismatch');
 end
 
 function checkInterpolateLagrange()
@@ -108,6 +116,10 @@ assertClose(res.value, interpolateNewton(x, y, xq).value, 1e-9, ...
 lin = interpolateLagrange([0 1 2], [1 3 5], 1.5);
 assertClose(lin.value, 4, 1e-12, 'Dữ liệu tuyến tính');
 assertTrue(strcmp(lin.polyText, '2*x + 1'), 'polyText phải là 2*x + 1.');
+assertError(@() interpolateLagrange([0 1 1], [1 2 3], 0.5), ...
+    'InterpolateLagrange:DuplicateNodes');
+assertError(@() interpolateLagrange([0 1], [1 2 3], 0.5), ...
+    'InterpolateLagrange:SizeMismatch');
 end
 
 function checkRegressLinear()
@@ -117,6 +129,7 @@ assertClose(res.a1, 2, 1e-12, 'a1');
 assertClose(res.r2, 1, 1e-12, 'R^2');
 noisy = regressLinear([1 2 3 4], [2.1 3.9 6.2 7.8]);
 assertTrue(noisy.r2 > 0 && noisy.r2 <= 1, 'R^2 phải nằm trong (0, 1].');
+assertError(@() regressLinear([2 2 2], [1 2 3]), 'RegressLinear:ConstantX');
 end
 
 function checkRegressPower()
@@ -129,6 +142,7 @@ assertClose(res.r2, 1, 1e-9, 'R^2');
 assertClose(res.r2Transform, 1, 1e-9, 'R^2 tuyến tính hóa');
 assertError(@() regressPower([0 1 2], [1 2 3]), 'RegressPower:InvalidData');
 assertError(@() regressPower([1 2 3], [1 -2 3]), 'RegressPower:InvalidData');
+assertError(@() regressPower([2 2 2], [1 2 3]), 'RegressPower:ConstantX');
 end
 
 function checkRegressExponential()
@@ -204,6 +218,8 @@ assertClose(lui, 4, 1e-8, 'Lùi O(h²) x^2 tại x=2');
 assertClose(trungtam, 4, 1e-8, 'Trung tâm O(h²) x^2 tại x=2');
 assertError(@() differentiateFunction(f, 2, 1e-4, 'O(h^3)'), ...
     'DifferentiateFunction:InvalidOrder');
+assertError(@() differentiateFunction(f, 2, 0), ...
+    'DifferentiateFunction:InvalidStep');
 end
 
 function checkIntegrateTrapezoidData()
@@ -220,6 +236,8 @@ assertClose(integrateTrapezoidFunction(@(x) 2 * x + 1, 0, 1, 1), 2, 1e-12, ...
     'Hàm bậc nhất với N=1');
 assertError(@() integrateTrapezoidFunction(f, 0, 1, 0), ...
     'IntegrateTrapezoidFunction:InvalidN');
+assertError(@() integrateTrapezoidFunction(@(x) 1 ./ sqrt(x), 0, 1, 10), ...
+    'IntegrateTrapezoidFunction:InvalidResult');
 end
 
 function checkIntegrateSimpson13()
@@ -229,6 +247,8 @@ assertClose(integrateSimpson13(@(x) sin(x), 0, pi, 100), 2, 1e-7, ...
     'sin trên [0,pi]');
 assertError(@() integrateSimpson13(f3, 0, 1, 3), ...
     'IntegrateSimpson13:InvalidN');
+assertError(@() integrateSimpson13(@(x) 1 ./ sqrt(x), 0, 1, 10), ...
+    'IntegrateSimpson13:InvalidResult');
 end
 
 function checkIntegrateSimpson38()

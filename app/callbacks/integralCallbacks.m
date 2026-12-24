@@ -43,6 +43,10 @@ function IntBtnRunButtonPushed(app, event)
             x = parseNumericVector(app.IntEditX.Value);
             y = parseNumericVector(app.IntEditY.Value);
             I = integrateTrapezoidData(x, y);
+            if ~isnumeric(I) || ~isscalar(I) || ~isreal(I) || ~isfinite(I)
+                error('UngDung:InvalidResult', ...
+                    'Kết quả tích phân không phải là số thực hữu hạn.');
+            end
             lines = { ...
                 'Phương pháp: Hình thang từ dữ liệu x,y', ...
                 sprintf('Số nút dữ liệu: %d', numel(x)), ...
@@ -68,6 +72,10 @@ function IntBtnRunButtonPushed(app, event)
                     I = integrateSimpson38(f, a, b, N);
                 otherwise
                     error('UngDung:InvalidMethod', 'Phương pháp tích phân không hợp lệ.');
+            end
+            if ~isnumeric(I) || ~isscalar(I) || ~isreal(I) || ~isfinite(I)
+                error('UngDung:InvalidResult', ...
+                    'Kết quả tích phân không phải là số thực hữu hạn.');
             end
             hstep = (b - a) / N;
             lines = { ...

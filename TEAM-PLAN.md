@@ -47,7 +47,7 @@ Không đặt mốc thời gian. Các mốc được thực hiện theo thứ t�
 
 | Mốc                                                                 | Phụ trách                                          | Hoàn thành khi                                                                                                                                                                                                                                                          |
 | ------------------------------------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| M1: Mã nguồn trung tâm và hướng dẫn bố trí tab sẵn sàng             | Trưởng nhóm tích hợp. Tất cả thành viên đóng góp.  | Thư mục `reference/` có bản tham chiếu: một hàm cho mỗi phương pháp. `app/callbacks/` có mã callback cho tất cả các tab. `app/TAB_RECIPES.md` cung cấp bố cục, tên thành phần, kiểu và vị trí cho từng tab. `tests/run_tests.m` có một assert cho mỗi phương pháp và tất cả kiểm thử đạt trên `main`. |
+| M1: Mã nguồn trung tâm và hướng dẫn bố trí tab sẵn sàng             | Trưởng nhóm tích hợp. Tất cả thành viên đóng góp.  | Thư mục `reference/` có bản tham chiếu: một hàm cho mỗi phương pháp. `app/callbacks/` có mã callback cho tất cả các tab. `app/TAB_RECIPES.md` cung cấp bố cục, tên thành phần, kiểu và vị trí cho từng tab. `tests/run_tests.m` có một nhóm assert cho mỗi phương pháp và tất cả kiểm thử đạt trên `main`. |
 | M2: Mỗi thành viên dựng các tab được phụ trách và vượt qua kiểm thử | Tất cả thành viên                                  | Mỗi thành viên dùng các hàm trong `reference/` cho tab của mình, hiệu chỉnh khi cần, rồi dựng tab trong `.mlapp` theo bố cục trong hướng dẫn và các callback đã dán. Thành viên kiểm thử tab trong App Designer, chạy `tests/run_tests.m` và dán kết quả vào pull request của tab. Điều phối viên merge từng pull request của tab.       |
 | M3: `.mlapp` tích hợp                                               | Trưởng nhóm                                        | Cả sáu tab nằm trong một tệp `app/*.mlapp` duy nhất trên `main`. `tests/run_tests.m` đạt. Kiểm thử thủ công mọi tab đều hoạt động.                                                                                                                                      |
 | M4: Các phần báo cáo được merge                                     | Tất cả thành viên viết. Trưởng nhóm merge.         | Bản nháp báo cáo có bìa, giới thiệu đề tài, danh sách thành viên, các phần thuật toán và kết quả, cách sử dụng ứng dụng, hạn chế và sử dụng GitHub. Các thành viên xác nhận phần của mình.                                                                              |
@@ -72,10 +72,10 @@ Chạy lệnh này từ thư mục gốc của kho mã trong một terminal có 
 matlab -batch "run('tests/run_tests.m')"
 ```
 
-Script thêm thư mục `reference/` vào đường dẫn MATLAB (đổi sang `src/` khi nhóm đã có mã riêng). Mỗi assert tương ứng với một phương pháp.
+Script thêm thư mục `reference/` vào đường dẫn MATLAB (đổi sang `src/` khi nhóm đã có mã riêng). Mỗi nhóm kiểm thử tương ứng với một phương pháp.
 
-- Nếu tất cả assert đạt, dán kết quả lệnh vào phần mô tả PR.
-- Nếu một assert không đạt, sửa phương pháp trên cùng branch. Chạy lại lệnh và dán kết quả mới.
+- Nếu tất cả kiểm thử đạt, dán kết quả lệnh vào phần mô tả PR.
+- Nếu một kiểm thử không đạt, sửa phương pháp trên cùng branch. Chạy lại lệnh và dán kết quả mới.
 - Không yêu cầu merge khi vẫn còn kiểm thử không đạt.
 - Script không kiểm thử các thành phần điều khiển của App Designer. Kiểm thử tab được phụ trách trong App Designer trước khi mở PR.
 
@@ -103,7 +103,7 @@ ppt-numerical-matlab/
 │   ├── callbacks/        # mã callback cho từng tab, sẵn sàng để dán
 │   └── *.mlapp           # tệp App Designer
 ├── tests/
-│   └── run_tests.m       # một assert cho mỗi phương pháp
+│   └── run_tests.m       # một nhóm assert cho mỗi phương pháp
 ├── report/               # bản nháp Word cho các phần báo cáo và báo cáo cuối cùng
 ├── docs/
 │   └── DoAnPPT_Matlab 2023.pdf

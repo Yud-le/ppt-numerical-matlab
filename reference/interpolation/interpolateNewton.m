@@ -1,5 +1,17 @@
 function result = interpolateNewton(x, y, xq)
 % Nội suy Newton bằng tỉ sai phân.
+if numel(x) ~= numel(y)
+    error('InterpolateNewton:SizeMismatch', ...
+        'x và y phải có cùng số phần tử.');
+end
+if isempty(x) || isempty(y)
+    error('InterpolateNewton:EmptyInput', ...
+        'x và y không được rỗng.');
+end
+if numel(unique(x)) ~= numel(x)
+    error('InterpolateNewton:DuplicateNodes', ...
+        'Các nút x không được trùng nhau.');
+end
 x = double(x(:).');
 y = double(y(:).');
 xq = double(xq);

@@ -12,6 +12,11 @@ function RootBtnRunPushed(app, event)
             error('UngDung:InvalidInterval', ...
                 'Khoảng [a, b] không hợp lệ: cần a < b và các số hữu hạn.');
         end
+        if ~isnumeric(tol) || ~isscalar(tol) || ~isreal(tol) || ...
+                ~isfinite(tol) || ~(tol > 0)
+            error('UngDung:InvalidTol', ...
+                'Sai số tol phải là số thực dương hữu hạn.');
+        end
         method = app.RootDropMethod.Value;
         switch method
             case 'Chia đôi'

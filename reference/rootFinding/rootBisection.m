@@ -3,6 +3,10 @@ function [root, iterations, converged] = rootBisection(f, a, b, tol, maxIter)
 if nargin < 5 || isempty(maxIter)
     maxIter = 200;
 end
+if ~isnumeric(tol) || ~isscalar(tol) || ~isreal(tol) || ~isfinite(tol) || ~(tol > 0)
+    error('RootBisection:InvalidTol', ...
+        'Sai số tol phải là số thực dương hữu hạn.');
+end
 fa = f(a);
 fb = f(b);
 if fa == 0

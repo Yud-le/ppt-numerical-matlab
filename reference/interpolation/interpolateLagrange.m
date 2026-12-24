@@ -1,5 +1,17 @@
 function result = interpolateLagrange(x, y, xq)
 % Nội suy Lagrange.
+if numel(x) ~= numel(y)
+    error('InterpolateLagrange:SizeMismatch', ...
+        'x và y phải có cùng số phần tử.');
+end
+if isempty(x) || isempty(y)
+    error('InterpolateLagrange:EmptyInput', ...
+        'x và y không được rỗng.');
+end
+if numel(unique(x)) ~= numel(x)
+    error('InterpolateLagrange:DuplicateNodes', ...
+        'Các nút x không được trùng nhau.');
+end
 x = double(x(:).');
 y = double(y(:).');
 xq = double(xq);

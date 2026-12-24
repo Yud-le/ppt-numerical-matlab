@@ -10,4 +10,8 @@ for i = 1:(N - 1)
     tong = tong + f(a + i * h);
 end
 y = (h / 2) * (f(a) + f(b) + 2 * tong);
+if ~isnumeric(y) || ~isscalar(y) || ~isreal(y) || ~isfinite(y)
+    error('IntegrateTrapezoidFunction:InvalidResult', ...
+        'Kết quả tích phân không phải là số thực hữu hạn.');
+end
 end

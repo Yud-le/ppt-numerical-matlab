@@ -16,4 +16,8 @@ for i = 1:(N - 1)
     end
 end
 y = (h / 3) * (f(a) + f(b) + 4 * tong_le + 2 * tong_chan);
+if ~isnumeric(y) || ~isscalar(y) || ~isreal(y) || ~isfinite(y)
+    error('IntegrateSimpson13:InvalidResult', ...
+        'Kết quả tích phân không phải là số thực hữu hạn.');
+end
 end

@@ -16,7 +16,7 @@ Chạy lệnh này trong terminal tại thư mục gốc của kho mã:
 matlab -batch "run('tests/run_tests.m')"
 ```
 
-Script chạy một assert cho mỗi phương pháp.
+Script chạy một nhóm assert cho mỗi phương pháp (gồm cả các trường hợp biên).
 
 ## Bố cục kho mã
 
@@ -25,7 +25,7 @@ Script chạy một assert cho mỗi phương pháp.
 | -------------- | ------------------------------------------------------------------------------- |
 | `reference/`   | Một hàm MATLAB cho mỗi phương pháp, kèm ba hàm phân tích đầu vào và `formatPolynomial`. |
 | `app/`         | Hướng dẫn bố trí tab, mã callback và tệp `.mlapp`.                              |
-| `tests/`       | `run_tests.m`, với một assert cho mỗi phương pháp.                              |
+| `tests/`       | `run_tests.m`, với một nhóm assert cho mỗi phương pháp.                              |
 | `report/`      | Bản nháp Word cho báo cáo.                                                      |
 | `docs/`        | Đề bài dạng PDF.                                                                |
 | `TEAM-PLAN.md` | Phân công công việc, các mốc, quy trình làm việc với Git và quy trình kiểm thử. |

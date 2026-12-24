@@ -14,6 +14,14 @@ if ~ischar(order) || ~any(strcmp(order, {'O(h)', 'O(h²)'}))
     error('DifferentiateFunction:InvalidOrder', ...
         'Giá trị sai số phải là ''O(h)'' hoặc ''O(h²)''.');
 end
+if ~isnumeric(x) || ~isscalar(x) || ~isreal(x) || ~isfinite(x)
+    error('DifferentiateFunction:InvalidX', ...
+        'x phải là số thực hữu hạn.');
+end
+if ~isnumeric(h) || ~isscalar(h) || ~isreal(h) || ~isfinite(h) || h == 0
+    error('DifferentiateFunction:InvalidStep', ...
+        'Bước h phải là số thực hữu hạn khác 0.');
+end
 
 df_trungtam = (f(x + h) - f(x - h)) / (2*h);
 switch order
