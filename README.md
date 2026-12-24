@@ -6,6 +6,8 @@
 
 Mở tệp `.mlapp` trong `app/` bằng MATLAB R2025a hoặc phiên bản mới hơn. Nhấn Run.
 
+Nếu tải ứng dụng từ mục Releases của GitHub, giải nén tệp zip, giữ nguyên cấu trúc thư mục, rồi mở tệp `app/NumericalMethodsApp.mlapp`. Ứng dụng cần thư mục `reference/` nằm cạnh `app/`, nên không tách riêng tệp `.mlapp`.
+
 Ứng dụng được xây dựng trên MATLAB App Designer và kiểm thử đạt trên MATLAB R2025a Update 1.
 
 ## Chạy kiểm thử
